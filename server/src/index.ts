@@ -45,10 +45,9 @@ export async function iniciarServidor(opts: { porta?: number; rapido?: boolean; 
     console.log(`  Jogadores (mesmo Wi-Fi): ${urlJogo}`);
     console.log(`  Telão (abra neste PC):   ${urlTelao}`);
     console.log(`  ${banco.length} perguntas carregadas${opts.rapido ? ' · MODO RÁPIDO' : ''}\n`);
-    if (rodandoNoWsl()) {
-      console.log('  ⚠️  Parece que o servidor está rodando dentro do WSL. Os celulares NÃO conseguem');
-      console.log('     acessar esse endereço. Rode o scripts\\iniciar.bat direto no Windows, ou veja');
-      console.log('     a seção "WSL" do README.\n');
+    if (rodandoNoWsl() && !/^(192\.168\.|10\.)/.test(ip)) {
+      console.log('  ⚠️  O servidor está no WSL com rede interna (NAT): os celulares NÃO conseguem');
+      console.log('     acessar esse endereço. Ative a rede espelhada do WSL (seção "WSL" do README).\n');
     }
   }
   if (opts.abrir) {

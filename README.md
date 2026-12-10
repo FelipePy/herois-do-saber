@@ -82,16 +82,23 @@ O app já leva o jogo dentro dele; só precisa da rede para encontrar o computad
 
 ## WSL (Windows Subsystem for Linux)
 
-Se o servidor rodar **dentro do WSL**, os celulares não conseguem acessá-lo (o WSL fica numa rede interna).
-Opções:
+Por padrão o WSL fica numa rede interna (172.x) que os celulares não enxergam. Para rodar o servidor
+direto do WSL, ative a **rede espelhada** (Windows 11 22H2 ou mais novo):
 
-1. **Mais simples:** rode `scripts\iniciar.bat` direto no Windows.
-2. Ou ative a rede espelhada do WSL: crie `%UserProfile%\.wslconfig` com
+1. No Windows, crie/edite o arquivo `%UserProfile%\.wslconfig` com:
    ```ini
    [wsl2]
    networkingMode=mirrored
    ```
-   rode `wsl --shutdown`, abra o WSL de novo e libere a porta 2567 no Firewall do Windows.
+2. No **PowerShell como Administrador**, libere a porta do jogo:
+   ```powershell
+   New-NetFirewallHyperVRule -Name HeroisDoSaber -DisplayName "Herois do Saber" -Direction Inbound -VMCreatorId '{40E0AC32-46A5-438A-A0B2-2B479E8F2E90}' -Protocol TCP -LocalPorts 2567
+   New-NetFirewallRule -DisplayName "Herois do Saber" -Direction Inbound -Protocol TCP -LocalPort 2567 -Action Allow -Profile Private
+   wsl --shutdown
+   ```
+3. Abra o WSL de novo e rode `npm start`. O endereço mostrado deve ser `192.168.x.x` (o IP do seu Wi-Fi).
+
+A rede do Windows precisa estar como **Privada** (Configurações → Rede e Internet → Wi-Fi → propriedades da rede).
 
 ## Desenvolvimento
 
