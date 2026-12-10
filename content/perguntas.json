@@ -1,0 +1,2719 @@
+[
+  {
+    "id": "mat-f-001",
+    "materia": "matematica",
+    "nivel": "facil",
+    "enunciado": "Quanto é 6 × 5?",
+    "alternativas": [
+      "48",
+      "24",
+      "30",
+      "42"
+    ],
+    "correta": 2
+  },
+  {
+    "id": "mat-f-002",
+    "materia": "matematica",
+    "nivel": "facil",
+    "enunciado": "Quanto é 7 × 5?",
+    "alternativas": [
+      "35",
+      "28",
+      "56",
+      "42"
+    ],
+    "correta": 0
+  },
+  {
+    "id": "mat-f-003",
+    "materia": "matematica",
+    "nivel": "facil",
+    "enunciado": "Quanto é 4 × 4?",
+    "alternativas": [
+      "8",
+      "24",
+      "20",
+      "16"
+    ],
+    "correta": 3
+  },
+  {
+    "id": "mat-f-004",
+    "materia": "matematica",
+    "nivel": "facil",
+    "enunciado": "Quanto é 8 × 8?",
+    "alternativas": [
+      "88",
+      "80",
+      "64",
+      "48"
+    ],
+    "correta": 2
+  },
+  {
+    "id": "mat-f-005",
+    "materia": "matematica",
+    "nivel": "facil",
+    "enunciado": "Quanto é 8 × 4?",
+    "alternativas": [
+      "32",
+      "56",
+      "16",
+      "48"
+    ],
+    "correta": 0
+  },
+  {
+    "id": "mat-f-006",
+    "materia": "matematica",
+    "nivel": "facil",
+    "enunciado": "Quanto é 9 × 5?",
+    "alternativas": [
+      "18",
+      "54",
+      "36",
+      "45"
+    ],
+    "correta": 3
+  },
+  {
+    "id": "mat-f-007",
+    "materia": "matematica",
+    "nivel": "facil",
+    "enunciado": "Quanto é 5 × 9?",
+    "alternativas": [
+      "55",
+      "30",
+      "60",
+      "45"
+    ],
+    "correta": 3
+  },
+  {
+    "id": "mat-f-008",
+    "materia": "matematica",
+    "nivel": "facil",
+    "enunciado": "Quanto é 9 × 8?",
+    "alternativas": [
+      "54",
+      "81",
+      "45",
+      "72"
+    ],
+    "correta": 3
+  },
+  {
+    "id": "mat-f-009",
+    "materia": "matematica",
+    "nivel": "facil",
+    "enunciado": "Quanto é 18 ÷ 6?",
+    "alternativas": [
+      "2",
+      "3",
+      "1",
+      "8"
+    ],
+    "correta": 1
+  },
+  {
+    "id": "mat-f-010",
+    "materia": "matematica",
+    "nivel": "facil",
+    "enunciado": "Quanto é 54 ÷ 6?",
+    "alternativas": [
+      "10",
+      "7",
+      "5",
+      "9"
+    ],
+    "correta": 3
+  },
+  {
+    "id": "mat-f-011",
+    "materia": "matematica",
+    "nivel": "facil",
+    "enunciado": "Quanto é 10 ÷ 2?",
+    "alternativas": [
+      "10",
+      "1",
+      "7",
+      "5"
+    ],
+    "correta": 3
+  },
+  {
+    "id": "mat-f-012",
+    "materia": "matematica",
+    "nivel": "facil",
+    "enunciado": "Quanto é 4 ÷ 2?",
+    "alternativas": [
+      "2",
+      "0",
+      "7",
+      "1"
+    ],
+    "correta": 0
+  },
+  {
+    "id": "mat-f-013",
+    "materia": "matematica",
+    "nivel": "facil",
+    "enunciado": "Quanto é 251 + 151?",
+    "alternativas": [
+      "432",
+      "402",
+      "372",
+      "422"
+    ],
+    "correta": 1
+  },
+  {
+    "id": "mat-f-014",
+    "materia": "matematica",
+    "nivel": "facil",
+    "enunciado": "Quanto é 164 + 73?",
+    "alternativas": [
+      "217",
+      "247",
+      "237",
+      "227"
+    ],
+    "correta": 2
+  },
+  {
+    "id": "mat-f-015",
+    "materia": "matematica",
+    "nivel": "facil",
+    "enunciado": "Quanto é 198 + 232?",
+    "alternativas": [
+      "400",
+      "430",
+      "460",
+      "420"
+    ],
+    "correta": 1
+  },
+  {
+    "id": "mat-f-016",
+    "materia": "matematica",
+    "nivel": "facil",
+    "enunciado": "Quanto é 467 + 145?",
+    "alternativas": [
+      "632",
+      "642",
+      "622",
+      "612"
+    ],
+    "correta": 3
+  },
+  {
+    "id": "mat-f-017",
+    "materia": "matematica",
+    "nivel": "facil",
+    "enunciado": "Quanto é 365 − 75?",
+    "alternativas": [
+      "280",
+      "270",
+      "290",
+      "300"
+    ],
+    "correta": 2
+  },
+  {
+    "id": "mat-f-018",
+    "materia": "matematica",
+    "nivel": "facil",
+    "enunciado": "Quanto é 348 − 141?",
+    "alternativas": [
+      "227",
+      "177",
+      "207",
+      "187"
+    ],
+    "correta": 2
+  },
+  {
+    "id": "mat-f-019",
+    "materia": "matematica",
+    "nivel": "facil",
+    "enunciado": "Quanto é 778 − 236?",
+    "alternativas": [
+      "552",
+      "542",
+      "522",
+      "572"
+    ],
+    "correta": 1
+  },
+  {
+    "id": "mat-f-020",
+    "materia": "matematica",
+    "nivel": "facil",
+    "enunciado": "Quanto é 892 − 164?",
+    "alternativas": [
+      "698",
+      "748",
+      "758",
+      "728"
+    ],
+    "correta": 3
+  },
+  {
+    "id": "mat-f-021",
+    "materia": "matematica",
+    "nivel": "facil",
+    "enunciado": "Qual fração representa a METADE de uma pizza?",
+    "alternativas": [
+      "1/2",
+      "1/3",
+      "2/3",
+      "1/4"
+    ],
+    "correta": 0
+  },
+  {
+    "id": "mat-f-022",
+    "materia": "matematica",
+    "nivel": "facil",
+    "enunciado": "Quantos minutos tem 1 hora?",
+    "alternativas": [
+      "100",
+      "60",
+      "30",
+      "24"
+    ],
+    "correta": 1
+  },
+  {
+    "id": "mat-f-023",
+    "materia": "matematica",
+    "nivel": "facil",
+    "enunciado": "Qual é o dobro de 45?",
+    "alternativas": [
+      "85",
+      "90",
+      "95",
+      "80"
+    ],
+    "correta": 1
+  },
+  {
+    "id": "mat-f-024",
+    "materia": "matematica",
+    "nivel": "facil",
+    "enunciado": "Um triângulo tem quantos lados?",
+    "alternativas": [
+      "6",
+      "3",
+      "5",
+      "4"
+    ],
+    "correta": 1
+  },
+  {
+    "id": "mat-m-001",
+    "materia": "matematica",
+    "nivel": "medio",
+    "enunciado": "Quanto é 75% de 100?",
+    "alternativas": [
+      "80",
+      "75",
+      "85",
+      "90"
+    ],
+    "correta": 1
+  },
+  {
+    "id": "mat-m-002",
+    "materia": "matematica",
+    "nivel": "medio",
+    "enunciado": "Quanto é 25% de 240?",
+    "alternativas": [
+      "75",
+      "55",
+      "60",
+      "70"
+    ],
+    "correta": 2
+  },
+  {
+    "id": "mat-m-003",
+    "materia": "matematica",
+    "nivel": "medio",
+    "enunciado": "Quanto é 25% de 60?",
+    "alternativas": [
+      "30",
+      "5",
+      "25",
+      "15"
+    ],
+    "correta": 3
+  },
+  {
+    "id": "mat-m-004",
+    "materia": "matematica",
+    "nivel": "medio",
+    "enunciado": "Quanto é 25% de 220?",
+    "alternativas": [
+      "65",
+      "55",
+      "50",
+      "40"
+    ],
+    "correta": 1
+  },
+  {
+    "id": "mat-m-005",
+    "materia": "matematica",
+    "nivel": "medio",
+    "enunciado": "Quanto é 50% de 100?",
+    "alternativas": [
+      "60",
+      "45",
+      "50",
+      "65"
+    ],
+    "correta": 2
+  },
+  {
+    "id": "mat-m-006",
+    "materia": "matematica",
+    "nivel": "medio",
+    "enunciado": "Quanto é 50% de 80?",
+    "alternativas": [
+      "40",
+      "35",
+      "55",
+      "30"
+    ],
+    "correta": 0
+  },
+  {
+    "id": "mat-m-007",
+    "materia": "matematica",
+    "nivel": "medio",
+    "enunciado": "Quanto é 7 + 8 × 7?",
+    "alternativas": [
+      "105",
+      "63",
+      "61",
+      "62"
+    ],
+    "correta": 1
+  },
+  {
+    "id": "mat-m-008",
+    "materia": "matematica",
+    "nivel": "medio",
+    "enunciado": "Quanto é 6 + 6 × 5?",
+    "alternativas": [
+      "37",
+      "36",
+      "34",
+      "60"
+    ],
+    "correta": 1
+  },
+  {
+    "id": "mat-m-009",
+    "materia": "matematica",
+    "nivel": "medio",
+    "enunciado": "Quanto é 6 + 5 × 7?",
+    "alternativas": [
+      "40",
+      "46",
+      "41",
+      "77"
+    ],
+    "correta": 2
+  },
+  {
+    "id": "mat-m-010",
+    "materia": "matematica",
+    "nivel": "medio",
+    "enunciado": "Quanto é 9 + 4 × 7?",
+    "alternativas": [
+      "91",
+      "37",
+      "34",
+      "40"
+    ],
+    "correta": 1
+  },
+  {
+    "id": "mat-m-011",
+    "materia": "matematica",
+    "nivel": "medio",
+    "enunciado": "Quanto é 9 + 4 × 4?",
+    "alternativas": [
+      "25",
+      "52",
+      "23",
+      "22"
+    ],
+    "correta": 0
+  },
+  {
+    "id": "mat-m-012",
+    "materia": "matematica",
+    "nivel": "medio",
+    "enunciado": "Quanto é 4 + 2 × 5?",
+    "alternativas": [
+      "11",
+      "17",
+      "30",
+      "14"
+    ],
+    "correta": 3
+  },
+  {
+    "id": "mat-m-013",
+    "materia": "matematica",
+    "nivel": "medio",
+    "enunciado": "Quanto é 87 × 13?",
+    "alternativas": [
+      "1121",
+      "1111",
+      "1131",
+      "1141"
+    ],
+    "correta": 2
+  },
+  {
+    "id": "mat-m-014",
+    "materia": "matematica",
+    "nivel": "medio",
+    "enunciado": "Quanto é 94 × 11?",
+    "alternativas": [
+      "1014",
+      "1064",
+      "1044",
+      "1034"
+    ],
+    "correta": 3
+  },
+  {
+    "id": "mat-m-015",
+    "materia": "matematica",
+    "nivel": "medio",
+    "enunciado": "Quanto é 14 × 15?",
+    "alternativas": [
+      "210",
+      "190",
+      "240",
+      "180"
+    ],
+    "correta": 0
+  },
+  {
+    "id": "mat-m-016",
+    "materia": "matematica",
+    "nivel": "medio",
+    "enunciado": "Quanto é 62 × 14?",
+    "alternativas": [
+      "838",
+      "888",
+      "868",
+      "878"
+    ],
+    "correta": 2
+  },
+  {
+    "id": "mat-m-017",
+    "materia": "matematica",
+    "nivel": "medio",
+    "enunciado": "Qual fração é equivalente a 2/4?",
+    "alternativas": [
+      "4/2",
+      "1/4",
+      "1/2",
+      "2/3"
+    ],
+    "correta": 2
+  },
+  {
+    "id": "mat-m-018",
+    "materia": "matematica",
+    "nivel": "medio",
+    "enunciado": "Quanto é 0,5 + 0,25?",
+    "alternativas": [
+      "0,525",
+      "0,7",
+      "0,75",
+      "0,30"
+    ],
+    "correta": 2
+  },
+  {
+    "id": "mat-m-019",
+    "materia": "matematica",
+    "nivel": "medio",
+    "enunciado": "Qual é o MMC de 4 e 6?",
+    "alternativas": [
+      "2",
+      "24",
+      "10",
+      "12"
+    ],
+    "correta": 3
+  },
+  {
+    "id": "mat-m-020",
+    "materia": "matematica",
+    "nivel": "medio",
+    "enunciado": "Quantos graus tem um ângulo reto?",
+    "alternativas": [
+      "180°",
+      "90°",
+      "45°",
+      "360°"
+    ],
+    "correta": 1
+  },
+  {
+    "id": "mat-m-021",
+    "materia": "matematica",
+    "nivel": "medio",
+    "enunciado": "Qual é a área de um quadrado de lado 7 cm?",
+    "alternativas": [
+      "49 cm²",
+      "56 cm²",
+      "14 cm²",
+      "28 cm²"
+    ],
+    "correta": 0
+  },
+  {
+    "id": "mat-d-001",
+    "materia": "matematica",
+    "nivel": "dificil",
+    "enunciado": "Resolva: 3x + 15 = 42. Quanto vale x?",
+    "alternativas": [
+      "7",
+      "12",
+      "10",
+      "9"
+    ],
+    "correta": 3
+  },
+  {
+    "id": "mat-d-002",
+    "materia": "matematica",
+    "nivel": "dificil",
+    "enunciado": "Resolva: 7x − 5 = 72. Quanto vale x?",
+    "alternativas": [
+      "14",
+      "12",
+      "9",
+      "11"
+    ],
+    "correta": 3
+  },
+  {
+    "id": "mat-d-003",
+    "materia": "matematica",
+    "nivel": "dificil",
+    "enunciado": "Resolva: 3x + 3 = 3. Quanto vale x?",
+    "alternativas": [
+      "-2",
+      "0",
+      "3",
+      "1"
+    ],
+    "correta": 1
+  },
+  {
+    "id": "mat-d-004",
+    "materia": "matematica",
+    "nivel": "dificil",
+    "enunciado": "Resolva: 3x + 13 = 19. Quanto vale x?",
+    "alternativas": [
+      "0",
+      "2",
+      "5",
+      "3"
+    ],
+    "correta": 1
+  },
+  {
+    "id": "mat-d-005",
+    "materia": "matematica",
+    "nivel": "dificil",
+    "enunciado": "Resolva: 6x + 9 = 45. Quanto vale x?",
+    "alternativas": [
+      "4",
+      "6",
+      "7",
+      "9"
+    ],
+    "correta": 1
+  },
+  {
+    "id": "mat-d-006",
+    "materia": "matematica",
+    "nivel": "dificil",
+    "enunciado": "Resolva: 3x + 2 = 17. Quanto vale x?",
+    "alternativas": [
+      "3",
+      "8",
+      "6",
+      "5"
+    ],
+    "correta": 3
+  },
+  {
+    "id": "mat-d-007",
+    "materia": "matematica",
+    "nivel": "dificil",
+    "enunciado": "Resolva: 2x + 2 = 24. Quanto vale x?",
+    "alternativas": [
+      "14",
+      "11",
+      "12",
+      "9"
+    ],
+    "correta": 1
+  },
+  {
+    "id": "mat-d-008",
+    "materia": "matematica",
+    "nivel": "dificil",
+    "enunciado": "Resolva: 5x + 8 = 53. Quanto vale x?",
+    "alternativas": [
+      "9",
+      "12",
+      "10",
+      "7"
+    ],
+    "correta": 0
+  },
+  {
+    "id": "mat-d-009",
+    "materia": "matematica",
+    "nivel": "dificil",
+    "enunciado": "Quanto é 4⁴?",
+    "alternativas": [
+      "256",
+      "262",
+      "260",
+      "16"
+    ],
+    "correta": 0
+  },
+  {
+    "id": "mat-d-010",
+    "materia": "matematica",
+    "nivel": "dificil",
+    "enunciado": "Quanto é 4²?",
+    "alternativas": [
+      "20",
+      "16",
+      "12",
+      "8"
+    ],
+    "correta": 1
+  },
+  {
+    "id": "mat-d-011",
+    "materia": "matematica",
+    "nivel": "dificil",
+    "enunciado": "Quanto é 3²?",
+    "alternativas": [
+      "9",
+      "15",
+      "6",
+      "7"
+    ],
+    "correta": 0
+  },
+  {
+    "id": "mat-d-012",
+    "materia": "matematica",
+    "nivel": "dificil",
+    "enunciado": "Quanto é 5²?",
+    "alternativas": [
+      "31",
+      "29",
+      "25",
+      "10"
+    ],
+    "correta": 2
+  },
+  {
+    "id": "mat-d-013",
+    "materia": "matematica",
+    "nivel": "dificil",
+    "enunciado": "Quanto é 3⁴?",
+    "alternativas": [
+      "83",
+      "81",
+      "87",
+      "12"
+    ],
+    "correta": 1
+  },
+  {
+    "id": "mat-d-014",
+    "materia": "matematica",
+    "nivel": "dificil",
+    "enunciado": "Quanto é √144?",
+    "alternativas": [
+      "72",
+      "11",
+      "12",
+      "14"
+    ],
+    "correta": 2
+  },
+  {
+    "id": "mat-d-015",
+    "materia": "matematica",
+    "nivel": "dificil",
+    "enunciado": "Quanto é (−3) × (−4)?",
+    "alternativas": [
+      "12",
+      "−12",
+      "7",
+      "−7"
+    ],
+    "correta": 0
+  },
+  {
+    "id": "mat-d-016",
+    "materia": "matematica",
+    "nivel": "dificil",
+    "enunciado": "Quanto é 2³ × 2²?",
+    "alternativas": [
+      "10",
+      "16",
+      "32",
+      "64"
+    ],
+    "correta": 2
+  },
+  {
+    "id": "mat-d-017",
+    "materia": "matematica",
+    "nivel": "dificil",
+    "enunciado": "A soma dos ângulos internos de um triângulo é:",
+    "alternativas": [
+      "270°",
+      "360°",
+      "180°",
+      "90°"
+    ],
+    "correta": 2
+  },
+  {
+    "id": "mat-d-018",
+    "materia": "matematica",
+    "nivel": "dificil",
+    "enunciado": "Um produto de R$ 80 teve 25% de desconto. Quanto custa agora?",
+    "alternativas": [
+      "R$ 65",
+      "R$ 55",
+      "R$ 60",
+      "R$ 75"
+    ],
+    "correta": 2
+  },
+  {
+    "id": "mat-d-019",
+    "materia": "matematica",
+    "nivel": "dificil",
+    "enunciado": "Qual é o valor de x em x/3 = 9?",
+    "alternativas": [
+      "6",
+      "27",
+      "3",
+      "12"
+    ],
+    "correta": 1
+  },
+  {
+    "id": "mat-d-020",
+    "materia": "matematica",
+    "nivel": "dificil",
+    "enunciado": "Quanto é 10⁰?",
+    "alternativas": [
+      "0",
+      "1",
+      "10",
+      "100"
+    ],
+    "correta": 1
+  },
+  {
+    "id": "por-f-001",
+    "materia": "portugues",
+    "nivel": "facil",
+    "enunciado": "Qual palavra está escrita corretamente?",
+    "alternativas": [
+      "Excessão",
+      "Eceção",
+      "Esceção",
+      "Exceção"
+    ],
+    "correta": 3
+  },
+  {
+    "id": "por-f-002",
+    "materia": "portugues",
+    "nivel": "facil",
+    "enunciado": "Qual palavra está escrita corretamente?",
+    "alternativas": [
+      "Caxoro",
+      "Cachoro",
+      "Cachorro",
+      "Caxorro"
+    ],
+    "correta": 2
+  },
+  {
+    "id": "por-f-003",
+    "materia": "portugues",
+    "nivel": "facil",
+    "enunciado": "Qual palavra está escrita corretamente?",
+    "alternativas": [
+      "Pássero",
+      "Pássaro",
+      "Pásaro",
+      "Páçaro"
+    ],
+    "correta": 1
+  },
+  {
+    "id": "por-f-004",
+    "materia": "portugues",
+    "nivel": "facil",
+    "enunciado": "Qual é o plural de \"pão\"?",
+    "alternativas": [
+      "Pães",
+      "Pãos",
+      "Pãoes",
+      "Pões"
+    ],
+    "correta": 0
+  },
+  {
+    "id": "por-f-005",
+    "materia": "portugues",
+    "nivel": "facil",
+    "enunciado": "Qual é o plural de \"animal\"?",
+    "alternativas": [
+      "Animais",
+      "Animaus",
+      "Animales",
+      "Animals"
+    ],
+    "correta": 0
+  },
+  {
+    "id": "por-f-006",
+    "materia": "portugues",
+    "nivel": "facil",
+    "enunciado": "Qual é o antônimo (contrário) de \"alegre\"?",
+    "alternativas": [
+      "Feliz",
+      "Contente",
+      "Triste",
+      "Animado"
+    ],
+    "correta": 2
+  },
+  {
+    "id": "por-f-007",
+    "materia": "portugues",
+    "nivel": "facil",
+    "enunciado": "Qual é o sinônimo de \"bonito\"?",
+    "alternativas": [
+      "Grande",
+      "Belo",
+      "Feio",
+      "Rápido"
+    ],
+    "correta": 1
+  },
+  {
+    "id": "por-f-008",
+    "materia": "portugues",
+    "nivel": "facil",
+    "enunciado": "Quantas sílabas tem a palavra \"borboleta\"?",
+    "alternativas": [
+      "5",
+      "4",
+      "2",
+      "3"
+    ],
+    "correta": 1
+  },
+  {
+    "id": "por-f-009",
+    "materia": "portugues",
+    "nivel": "facil",
+    "enunciado": "Qual destas palavras é um substantivo próprio?",
+    "alternativas": [
+      "cidade",
+      "Brasil",
+      "cachorro",
+      "mesa"
+    ],
+    "correta": 1
+  },
+  {
+    "id": "por-f-010",
+    "materia": "portugues",
+    "nivel": "facil",
+    "enunciado": "Qual é o feminino de \"ator\"?",
+    "alternativas": [
+      "Atoa",
+      "Atriz",
+      "Atrice",
+      "Atora"
+    ],
+    "correta": 1
+  },
+  {
+    "id": "por-f-011",
+    "materia": "portugues",
+    "nivel": "facil",
+    "enunciado": "Que sinal usamos no fim de uma pergunta?",
+    "alternativas": [
+      "!",
+      "?",
+      ".",
+      ","
+    ],
+    "correta": 1
+  },
+  {
+    "id": "por-f-012",
+    "materia": "portugues",
+    "nivel": "facil",
+    "enunciado": "Qual palavra tem acento agudo?",
+    "alternativas": [
+      "Avô",
+      "Mesa",
+      "Pão",
+      "Café"
+    ],
+    "correta": 3
+  },
+  {
+    "id": "por-m-001",
+    "materia": "portugues",
+    "nivel": "medio",
+    "enunciado": "Na frase \"O gato preto dormiu\", qual palavra é um adjetivo?",
+    "alternativas": [
+      "gato",
+      "O",
+      "preto",
+      "dormiu"
+    ],
+    "correta": 2
+  },
+  {
+    "id": "por-m-002",
+    "materia": "portugues",
+    "nivel": "medio",
+    "enunciado": "Na frase \"Ana correu rapidamente\", \"rapidamente\" é um:",
+    "alternativas": [
+      "Adjetivo",
+      "Substantivo",
+      "Verbo",
+      "Advérbio"
+    ],
+    "correta": 3
+  },
+  {
+    "id": "por-m-003",
+    "materia": "portugues",
+    "nivel": "medio",
+    "enunciado": "Qual é o verbo na frase \"Os alunos estudaram muito\"?",
+    "alternativas": [
+      "alunos",
+      "Os",
+      "muito",
+      "estudaram"
+    ],
+    "correta": 3
+  },
+  {
+    "id": "por-m-004",
+    "materia": "portugues",
+    "nivel": "medio",
+    "enunciado": "Qual palavra é proparoxítona?",
+    "alternativas": [
+      "Lâmpada",
+      "Caneta",
+      "Café",
+      "Jacaré"
+    ],
+    "correta": 0
+  },
+  {
+    "id": "por-m-005",
+    "materia": "portugues",
+    "nivel": "medio",
+    "enunciado": "Qual destas frases está correta?",
+    "alternativas": [
+      "Faz dois anos que me mudei.",
+      "Faz dois ano que me mudei.",
+      "Fazem dois ano que me mudei.",
+      "Fazem dois anos que me mudei."
+    ],
+    "correta": 0
+  },
+  {
+    "id": "por-m-006",
+    "materia": "portugues",
+    "nivel": "medio",
+    "enunciado": "\"Mas\" na frase \"Estudei, mas não passei\" indica:",
+    "alternativas": [
+      "Oposição",
+      "Tempo",
+      "Adição",
+      "Conclusão"
+    ],
+    "correta": 0
+  },
+  {
+    "id": "por-m-007",
+    "materia": "portugues",
+    "nivel": "medio",
+    "enunciado": "Qual é o coletivo de \"lobos\"?",
+    "alternativas": [
+      "Cardume",
+      "Enxame",
+      "Rebanho",
+      "Alcateia"
+    ],
+    "correta": 3
+  },
+  {
+    "id": "por-m-008",
+    "materia": "portugues",
+    "nivel": "medio",
+    "enunciado": "Qual é o coletivo de \"abelhas\"?",
+    "alternativas": [
+      "Enxame",
+      "Manada",
+      "Alcateia",
+      "Matilha"
+    ],
+    "correta": 0
+  },
+  {
+    "id": "por-m-009",
+    "materia": "portugues",
+    "nivel": "medio",
+    "enunciado": "Em \"Nós cantamos\", o verbo está em qual pessoa?",
+    "alternativas": [
+      "1ª pessoa do plural",
+      "2ª pessoa do plural",
+      "3ª pessoa do plural",
+      "1ª pessoa do singular"
+    ],
+    "correta": 0
+  },
+  {
+    "id": "por-m-010",
+    "materia": "portugues",
+    "nivel": "medio",
+    "enunciado": "Qual palavra deve ser escrita com \"ç\"?",
+    "alternativas": [
+      "Açúcar",
+      "Çinema",
+      "Çapato",
+      "Çebola"
+    ],
+    "correta": 0
+  },
+  {
+    "id": "por-m-011",
+    "materia": "portugues",
+    "nivel": "medio",
+    "enunciado": "Qual é o grau aumentativo de \"casa\"?",
+    "alternativas": [
+      "Casarão",
+      "Casinha",
+      "Casota",
+      "Casebre"
+    ],
+    "correta": 0
+  },
+  {
+    "id": "por-m-012",
+    "materia": "portugues",
+    "nivel": "medio",
+    "enunciado": "\"Por que\" separado e sem acento é usado em:",
+    "alternativas": [
+      "Perguntas",
+      "Fim de frase",
+      "Substantivo",
+      "Respostas"
+    ],
+    "correta": 0
+  },
+  {
+    "id": "por-d-001",
+    "materia": "portugues",
+    "nivel": "dificil",
+    "enunciado": "Na frase \"Os meninos jogaram bola\", qual é o sujeito?",
+    "alternativas": [
+      "jogaram",
+      "bola",
+      "jogaram bola",
+      "Os meninos"
+    ],
+    "correta": 3
+  },
+  {
+    "id": "por-d-002",
+    "materia": "portugues",
+    "nivel": "dificil",
+    "enunciado": "Na frase \"Choveu muito ontem\", o sujeito é:",
+    "alternativas": [
+      "ontem",
+      "muito",
+      "Inexistente (oração sem sujeito)",
+      "Oculto"
+    ],
+    "correta": 2
+  },
+  {
+    "id": "por-d-003",
+    "materia": "portugues",
+    "nivel": "dificil",
+    "enunciado": "Em \"Maria comprou flores\", \"flores\" é:",
+    "alternativas": [
+      "Objeto indireto",
+      "Objeto direto",
+      "Sujeito",
+      "Adjunto adverbial"
+    ],
+    "correta": 1
+  },
+  {
+    "id": "por-d-004",
+    "materia": "portugues",
+    "nivel": "dificil",
+    "enunciado": "Em \"Gosto de chocolate\", \"de chocolate\" é:",
+    "alternativas": [
+      "Predicativo",
+      "Objeto indireto",
+      "Objeto direto",
+      "Sujeito"
+    ],
+    "correta": 1
+  },
+  {
+    "id": "por-d-005",
+    "materia": "portugues",
+    "nivel": "dificil",
+    "enunciado": "\"Ele estava cansado\": \"cansado\" é um:",
+    "alternativas": [
+      "Objeto direto",
+      "Predicativo do sujeito",
+      "Adjunto adnominal",
+      "Aposto"
+    ],
+    "correta": 1
+  },
+  {
+    "id": "por-d-006",
+    "materia": "portugues",
+    "nivel": "dificil",
+    "enunciado": "Qual frase usa a crase corretamente?",
+    "alternativas": [
+      "Vou à pé.",
+      "Vou à escola.",
+      "Comecei à estudar.",
+      "Falei à ele."
+    ],
+    "correta": 1
+  },
+  {
+    "id": "por-d-007",
+    "materia": "portugues",
+    "nivel": "dificil",
+    "enunciado": "Qual figura de linguagem há em \"Ela é uma flor\"?",
+    "alternativas": [
+      "Hipérbole",
+      "Ironia",
+      "Metáfora",
+      "Onomatopeia"
+    ],
+    "correta": 2
+  },
+  {
+    "id": "por-d-008",
+    "materia": "portugues",
+    "nivel": "dificil",
+    "enunciado": "\"Morri de rir\" é um exemplo de:",
+    "alternativas": [
+      "Eufemismo",
+      "Metáfora",
+      "Hipérbole",
+      "Pleonasmo"
+    ],
+    "correta": 2
+  },
+  {
+    "id": "por-d-009",
+    "materia": "portugues",
+    "nivel": "dificil",
+    "enunciado": "\"Subir para cima\" é um exemplo de:",
+    "alternativas": [
+      "Hipérbole",
+      "Antítese",
+      "Metáfora",
+      "Pleonasmo"
+    ],
+    "correta": 3
+  },
+  {
+    "id": "por-d-010",
+    "materia": "portugues",
+    "nivel": "dificil",
+    "enunciado": "Qual é o tempo verbal de \"eu cantarei\"?",
+    "alternativas": [
+      "Pretérito perfeito",
+      "Futuro do pretérito",
+      "Presente",
+      "Futuro do presente"
+    ],
+    "correta": 3
+  },
+  {
+    "id": "por-d-011",
+    "materia": "portugues",
+    "nivel": "dificil",
+    "enunciado": "Qual é a conjunção que indica conclusão?",
+    "alternativas": [
+      "Porém",
+      "Embora",
+      "Quando",
+      "Portanto"
+    ],
+    "correta": 3
+  },
+  {
+    "id": "por-d-012",
+    "materia": "portugues",
+    "nivel": "dificil",
+    "enunciado": "Qual destas palavras é um pronome relativo?",
+    "alternativas": [
+      "para",
+      "que (em \"o livro que li\")",
+      "muito",
+      "ontem"
+    ],
+    "correta": 1
+  },
+  {
+    "id": "cie-f-001",
+    "materia": "ciencias",
+    "nivel": "facil",
+    "enunciado": "Qual planeta é conhecido como Planeta Vermelho?",
+    "alternativas": [
+      "Saturno",
+      "Vênus",
+      "Marte",
+      "Júpiter"
+    ],
+    "correta": 2
+  },
+  {
+    "id": "cie-f-002",
+    "materia": "ciencias",
+    "nivel": "facil",
+    "enunciado": "Qual é o maior planeta do Sistema Solar?",
+    "alternativas": [
+      "Netuno",
+      "Terra",
+      "Saturno",
+      "Júpiter"
+    ],
+    "correta": 3
+  },
+  {
+    "id": "cie-f-003",
+    "materia": "ciencias",
+    "nivel": "facil",
+    "enunciado": "Qual é a estrela mais próxima da Terra?",
+    "alternativas": [
+      "Polaris",
+      "Marte",
+      "A Lua",
+      "O Sol"
+    ],
+    "correta": 3
+  },
+  {
+    "id": "cie-f-004",
+    "materia": "ciencias",
+    "nivel": "facil",
+    "enunciado": "O que as plantas precisam para fazer fotossíntese?",
+    "alternativas": [
+      "Escuridão",
+      "Fogo",
+      "Areia",
+      "Luz do sol"
+    ],
+    "correta": 3
+  },
+  {
+    "id": "cie-f-005",
+    "materia": "ciencias",
+    "nivel": "facil",
+    "enunciado": "Qual animal é um mamífero?",
+    "alternativas": [
+      "Tubarão",
+      "Galinha",
+      "Sapo",
+      "Baleia"
+    ],
+    "correta": 3
+  },
+  {
+    "id": "cie-f-006",
+    "materia": "ciencias",
+    "nivel": "facil",
+    "enunciado": "Quantas patas tem um inseto?",
+    "alternativas": [
+      "10",
+      "6",
+      "4",
+      "8"
+    ],
+    "correta": 1
+  },
+  {
+    "id": "cie-f-007",
+    "materia": "ciencias",
+    "nivel": "facil",
+    "enunciado": "A água ferve a quantos graus Celsius (ao nível do mar)?",
+    "alternativas": [
+      "100 °C",
+      "50 °C",
+      "200 °C",
+      "0 °C"
+    ],
+    "correta": 0
+  },
+  {
+    "id": "cie-f-008",
+    "materia": "ciencias",
+    "nivel": "facil",
+    "enunciado": "O gelo é a água no estado:",
+    "alternativas": [
+      "Líquido",
+      "Gasoso",
+      "Sólido",
+      "Plasma"
+    ],
+    "correta": 2
+  },
+  {
+    "id": "cie-f-009",
+    "materia": "ciencias",
+    "nivel": "facil",
+    "enunciado": "Qual órgão bombeia o sangue pelo corpo?",
+    "alternativas": [
+      "Pulmão",
+      "Coração",
+      "Estômago",
+      "Cérebro"
+    ],
+    "correta": 1
+  },
+  {
+    "id": "cie-f-010",
+    "materia": "ciencias",
+    "nivel": "facil",
+    "enunciado": "Que gás respiramos para viver?",
+    "alternativas": [
+      "Hélio",
+      "Oxigênio",
+      "Nitrogênio",
+      "Gás carbônico"
+    ],
+    "correta": 1
+  },
+  {
+    "id": "cie-f-011",
+    "materia": "ciencias",
+    "nivel": "facil",
+    "enunciado": "A Lua gira em volta de qual astro?",
+    "alternativas": [
+      "Do Sol",
+      "De Júpiter",
+      "De Marte",
+      "Da Terra"
+    ],
+    "correta": 3
+  },
+  {
+    "id": "cie-f-012",
+    "materia": "ciencias",
+    "nivel": "facil",
+    "enunciado": "Animais que comem só plantas são chamados de:",
+    "alternativas": [
+      "Herbívoros",
+      "Onívoros",
+      "Insetívoros",
+      "Carnívoros"
+    ],
+    "correta": 0
+  },
+  {
+    "id": "cie-m-001",
+    "materia": "ciencias",
+    "nivel": "medio",
+    "enunciado": "Qual é o maior órgão do corpo humano?",
+    "alternativas": [
+      "A pele",
+      "O fígado",
+      "O coração",
+      "O intestino"
+    ],
+    "correta": 0
+  },
+  {
+    "id": "cie-m-002",
+    "materia": "ciencias",
+    "nivel": "medio",
+    "enunciado": "Qual órgão é responsável pela respiração?",
+    "alternativas": [
+      "Fígado",
+      "Rins",
+      "Estômago",
+      "Pulmões"
+    ],
+    "correta": 3
+  },
+  {
+    "id": "cie-m-003",
+    "materia": "ciencias",
+    "nivel": "medio",
+    "enunciado": "Quantos ossos tem, aproximadamente, um adulto?",
+    "alternativas": [
+      "350",
+      "52",
+      "206",
+      "100"
+    ],
+    "correta": 2
+  },
+  {
+    "id": "cie-m-004",
+    "materia": "ciencias",
+    "nivel": "medio",
+    "enunciado": "Os rins servem principalmente para:",
+    "alternativas": [
+      "Digerir comida",
+      "Pensar",
+      "Bombear o sangue",
+      "Filtrar o sangue"
+    ],
+    "correta": 3
+  },
+  {
+    "id": "cie-m-005",
+    "materia": "ciencias",
+    "nivel": "medio",
+    "enunciado": "Qual é a camada da Terra onde vivemos?",
+    "alternativas": [
+      "Magma",
+      "Manto",
+      "Crosta",
+      "Núcleo"
+    ],
+    "correta": 2
+  },
+  {
+    "id": "cie-m-006",
+    "materia": "ciencias",
+    "nivel": "medio",
+    "enunciado": "O que é um ser vivo decompositor?",
+    "alternativas": [
+      "Fungo",
+      "Pedra",
+      "Leão",
+      "Árvore"
+    ],
+    "correta": 0
+  },
+  {
+    "id": "cie-m-007",
+    "materia": "ciencias",
+    "nivel": "medio",
+    "enunciado": "A passagem do estado líquido para o gasoso se chama:",
+    "alternativas": [
+      "Condensação",
+      "Fusão",
+      "Evaporação",
+      "Solidificação"
+    ],
+    "correta": 2
+  },
+  {
+    "id": "cie-m-008",
+    "materia": "ciencias",
+    "nivel": "medio",
+    "enunciado": "As vacinas ajudam o corpo a:",
+    "alternativas": [
+      "Crescer mais rápido",
+      "Digerir comida",
+      "Criar defesas contra doenças",
+      "Enxergar melhor"
+    ],
+    "correta": 2
+  },
+  {
+    "id": "cie-m-009",
+    "materia": "ciencias",
+    "nivel": "medio",
+    "enunciado": "Qual vitamina o corpo produz com a luz do sol?",
+    "alternativas": [
+      "Vitamina C",
+      "Vitamina A",
+      "Vitamina K",
+      "Vitamina D"
+    ],
+    "correta": 3
+  },
+  {
+    "id": "cie-m-010",
+    "materia": "ciencias",
+    "nivel": "medio",
+    "enunciado": "Qual é o satélite natural da Terra?",
+    "alternativas": [
+      "Sol",
+      "Lua",
+      "Estrela Dalva",
+      "Vênus"
+    ],
+    "correta": 1
+  },
+  {
+    "id": "cie-m-011",
+    "materia": "ciencias",
+    "nivel": "medio",
+    "enunciado": "A unidade básica dos seres vivos é a:",
+    "alternativas": [
+      "Folha",
+      "Molécula",
+      "Célula",
+      "Pedra"
+    ],
+    "correta": 2
+  },
+  {
+    "id": "cie-m-012",
+    "materia": "ciencias",
+    "nivel": "medio",
+    "enunciado": "O movimento da Terra em volta de si mesma causa:",
+    "alternativas": [
+      "Os terremotos",
+      "As estações do ano",
+      "Dia e noite",
+      "As marés"
+    ],
+    "correta": 2
+  },
+  {
+    "id": "cie-d-001",
+    "materia": "ciencias",
+    "nivel": "dificil",
+    "enunciado": "Qual é o símbolo químico da água?",
+    "alternativas": [
+      "O₂",
+      "H₂O",
+      "CO₂",
+      "NaCl"
+    ],
+    "correta": 1
+  },
+  {
+    "id": "cie-d-002",
+    "materia": "ciencias",
+    "nivel": "dificil",
+    "enunciado": "Qual é o símbolo químico do ouro?",
+    "alternativas": [
+      "Au",
+      "Ag",
+      "Go",
+      "Or"
+    ],
+    "correta": 0
+  },
+  {
+    "id": "cie-d-003",
+    "materia": "ciencias",
+    "nivel": "dificil",
+    "enunciado": "O sal de cozinha tem a fórmula:",
+    "alternativas": [
+      "NaCl",
+      "H₂O",
+      "KCl",
+      "CO₂"
+    ],
+    "correta": 0
+  },
+  {
+    "id": "cie-d-004",
+    "materia": "ciencias",
+    "nivel": "dificil",
+    "enunciado": "A menor partícula de um elemento químico é o:",
+    "alternativas": [
+      "Átomo",
+      "Célula",
+      "Tecido",
+      "Órgão"
+    ],
+    "correta": 0
+  },
+  {
+    "id": "cie-d-005",
+    "materia": "ciencias",
+    "nivel": "dificil",
+    "enunciado": "Partícula do átomo com carga negativa:",
+    "alternativas": [
+      "Próton",
+      "Fóton",
+      "Elétron",
+      "Nêutron"
+    ],
+    "correta": 2
+  },
+  {
+    "id": "cie-d-006",
+    "materia": "ciencias",
+    "nivel": "dificil",
+    "enunciado": "A organela responsável pela respiração celular é a:",
+    "alternativas": [
+      "Mitocôndria",
+      "Ribossomo",
+      "Parede celular",
+      "Núcleo"
+    ],
+    "correta": 0
+  },
+  {
+    "id": "cie-d-007",
+    "materia": "ciencias",
+    "nivel": "dificil",
+    "enunciado": "Onde fica guardado o DNA na célula animal?",
+    "alternativas": [
+      "Nos ribossomos",
+      "Na membrana",
+      "No citoplasma apenas",
+      "No núcleo"
+    ],
+    "correta": 3
+  },
+  {
+    "id": "cie-d-008",
+    "materia": "ciencias",
+    "nivel": "dificil",
+    "enunciado": "A unidade de medida de força no SI é o:",
+    "alternativas": [
+      "Watt",
+      "Metro",
+      "Joule",
+      "Newton"
+    ],
+    "correta": 3
+  },
+  {
+    "id": "cie-d-009",
+    "materia": "ciencias",
+    "nivel": "dificil",
+    "enunciado": "A velocidade média é calculada por:",
+    "alternativas": [
+      "Massa × tempo",
+      "Distância × tempo",
+      "Tempo ÷ distância",
+      "Distância ÷ tempo"
+    ],
+    "correta": 3
+  },
+  {
+    "id": "cie-d-010",
+    "materia": "ciencias",
+    "nivel": "dificil",
+    "enunciado": "Qual gás as plantas absorvem na fotossíntese?",
+    "alternativas": [
+      "Hidrogênio",
+      "Hélio",
+      "Gás carbônico (CO₂)",
+      "Oxigênio (O₂)"
+    ],
+    "correta": 2
+  },
+  {
+    "id": "cie-d-011",
+    "materia": "ciencias",
+    "nivel": "dificil",
+    "enunciado": "Uma mistura de água e óleo é:",
+    "alternativas": [
+      "Homogênea",
+      "Um elemento",
+      "Uma substância pura",
+      "Heterogênea"
+    ],
+    "correta": 3
+  },
+  {
+    "id": "cie-d-012",
+    "materia": "ciencias",
+    "nivel": "dificil",
+    "enunciado": "Qual é o pH de uma substância neutra?",
+    "alternativas": [
+      "7",
+      "1",
+      "0",
+      "14"
+    ],
+    "correta": 0
+  },
+  {
+    "id": "geo-f-001",
+    "materia": "geohist",
+    "nivel": "facil",
+    "enunciado": "Qual é a capital do Brasil?",
+    "alternativas": [
+      "São Paulo",
+      "Salvador",
+      "Rio de Janeiro",
+      "Brasília"
+    ],
+    "correta": 3
+  },
+  {
+    "id": "geo-f-002",
+    "materia": "geohist",
+    "nivel": "facil",
+    "enunciado": "Qual é a capital da Bahia?",
+    "alternativas": [
+      "Recife",
+      "Fortaleza",
+      "Salvador",
+      "Aracaju"
+    ],
+    "correta": 2
+  },
+  {
+    "id": "geo-f-003",
+    "materia": "geohist",
+    "nivel": "facil",
+    "enunciado": "Qual é a capital de Minas Gerais?",
+    "alternativas": [
+      "Belo Horizonte",
+      "Vitória",
+      "Ouro Preto",
+      "Uberlândia"
+    ],
+    "correta": 0
+  },
+  {
+    "id": "geo-f-004",
+    "materia": "geohist",
+    "nivel": "facil",
+    "enunciado": "Qual é a capital do Amazonas?",
+    "alternativas": [
+      "Boa Vista",
+      "Belém",
+      "Manaus",
+      "Porto Velho"
+    ],
+    "correta": 2
+  },
+  {
+    "id": "geo-f-005",
+    "materia": "geohist",
+    "nivel": "facil",
+    "enunciado": "Qual é a capital do Rio Grande do Sul?",
+    "alternativas": [
+      "Florianópolis",
+      "Porto Alegre",
+      "Pelotas",
+      "Curitiba"
+    ],
+    "correta": 1
+  },
+  {
+    "id": "geo-f-006",
+    "materia": "geohist",
+    "nivel": "facil",
+    "enunciado": "Quantas regiões tem o Brasil?",
+    "alternativas": [
+      "4",
+      "27",
+      "6",
+      "5"
+    ],
+    "correta": 3
+  },
+  {
+    "id": "geo-f-007",
+    "materia": "geohist",
+    "nivel": "facil",
+    "enunciado": "Qual é o maior rio do Brasil em volume de água?",
+    "alternativas": [
+      "Rio Tietê",
+      "Rio Paraná",
+      "Rio São Francisco",
+      "Rio Amazonas"
+    ],
+    "correta": 3
+  },
+  {
+    "id": "geo-f-008",
+    "materia": "geohist",
+    "nivel": "facil",
+    "enunciado": "Em que continente fica o Brasil?",
+    "alternativas": [
+      "América do Norte",
+      "Europa",
+      "América do Sul",
+      "África"
+    ],
+    "correta": 2
+  },
+  {
+    "id": "geo-f-009",
+    "materia": "geohist",
+    "nivel": "facil",
+    "enunciado": "O Sol nasce em qual direção?",
+    "alternativas": [
+      "Norte",
+      "Sul",
+      "Oeste",
+      "Leste"
+    ],
+    "correta": 3
+  },
+  {
+    "id": "geo-f-010",
+    "materia": "geohist",
+    "nivel": "facil",
+    "enunciado": "Quem chegou ao Brasil em 1500 com uma frota portuguesa?",
+    "alternativas": [
+      "Pedro Álvares Cabral",
+      "Dom Pedro I",
+      "Tiradentes",
+      "Cristóvão Colombo"
+    ],
+    "correta": 0
+  },
+  {
+    "id": "geo-f-011",
+    "materia": "geohist",
+    "nivel": "facil",
+    "enunciado": "Qual é o maior oceano do planeta?",
+    "alternativas": [
+      "Índico",
+      "Pacífico",
+      "Ártico",
+      "Atlântico"
+    ],
+    "correta": 1
+  },
+  {
+    "id": "geo-f-012",
+    "materia": "geohist",
+    "nivel": "facil",
+    "enunciado": "Qual é a maior floresta tropical do mundo?",
+    "alternativas": [
+      "Amazônia",
+      "Caatinga",
+      "Floresta Negra",
+      "Mata Atlântica"
+    ],
+    "correta": 0
+  },
+  {
+    "id": "geo-m-001",
+    "materia": "geohist",
+    "nivel": "medio",
+    "enunciado": "Em que ano foi proclamada a Independência do Brasil?",
+    "alternativas": [
+      "1822",
+      "1889",
+      "1500",
+      "1888"
+    ],
+    "correta": 0
+  },
+  {
+    "id": "geo-m-002",
+    "materia": "geohist",
+    "nivel": "medio",
+    "enunciado": "Quem proclamou a Independência do Brasil?",
+    "alternativas": [
+      "Tiradentes",
+      "Dom Pedro II",
+      "Princesa Isabel",
+      "Dom Pedro I"
+    ],
+    "correta": 3
+  },
+  {
+    "id": "geo-m-003",
+    "materia": "geohist",
+    "nivel": "medio",
+    "enunciado": "Qual lei aboliu a escravidão no Brasil em 1888?",
+    "alternativas": [
+      "Lei do Ventre Livre",
+      "Lei Áurea",
+      "Lei dos Sexagenários",
+      "Constituição"
+    ],
+    "correta": 1
+  },
+  {
+    "id": "geo-m-004",
+    "materia": "geohist",
+    "nivel": "medio",
+    "enunciado": "Em que ano foi proclamada a República no Brasil?",
+    "alternativas": [
+      "1500",
+      "1822",
+      "1930",
+      "1889"
+    ],
+    "correta": 3
+  },
+  {
+    "id": "geo-m-005",
+    "materia": "geohist",
+    "nivel": "medio",
+    "enunciado": "Qual é o maior país do mundo em área?",
+    "alternativas": [
+      "Canadá",
+      "Rússia",
+      "Brasil",
+      "China"
+    ],
+    "correta": 1
+  },
+  {
+    "id": "geo-m-006",
+    "materia": "geohist",
+    "nivel": "medio",
+    "enunciado": "Qual é o bioma típico do sertão nordestino?",
+    "alternativas": [
+      "Caatinga",
+      "Pampa",
+      "Amazônia",
+      "Pantanal"
+    ],
+    "correta": 0
+  },
+  {
+    "id": "geo-m-007",
+    "materia": "geohist",
+    "nivel": "medio",
+    "enunciado": "Qual linha imaginária divide a Terra em Norte e Sul?",
+    "alternativas": [
+      "Linha do Equador",
+      "Trópico de Capricórnio",
+      "Meridiano de Greenwich",
+      "Círculo Polar"
+    ],
+    "correta": 0
+  },
+  {
+    "id": "geo-m-008",
+    "materia": "geohist",
+    "nivel": "medio",
+    "enunciado": "Qual é a capital da Argentina?",
+    "alternativas": [
+      "Lima",
+      "Buenos Aires",
+      "Santiago",
+      "Montevidéu"
+    ],
+    "correta": 1
+  },
+  {
+    "id": "geo-m-009",
+    "materia": "geohist",
+    "nivel": "medio",
+    "enunciado": "Qual civilização construiu as pirâmides de Gizé?",
+    "alternativas": [
+      "Grega",
+      "Asteca",
+      "Romana",
+      "Egípcia"
+    ],
+    "correta": 3
+  },
+  {
+    "id": "geo-m-010",
+    "materia": "geohist",
+    "nivel": "medio",
+    "enunciado": "Os Jogos Olímpicos surgiram em qual civilização antiga?",
+    "alternativas": [
+      "Roma",
+      "China",
+      "Egito",
+      "Grécia"
+    ],
+    "correta": 3
+  },
+  {
+    "id": "geo-m-011",
+    "materia": "geohist",
+    "nivel": "medio",
+    "enunciado": "Qual é o maior bioma de áreas alagadas do Brasil?",
+    "alternativas": [
+      "Cerrado",
+      "Pantanal",
+      "Caatinga",
+      "Pampa"
+    ],
+    "correta": 1
+  },
+  {
+    "id": "geo-m-012",
+    "materia": "geohist",
+    "nivel": "medio",
+    "enunciado": "O instrumento que indica os pontos cardeais é a:",
+    "alternativas": [
+      "Bússola",
+      "Balança",
+      "Régua",
+      "Lupa"
+    ],
+    "correta": 0
+  },
+  {
+    "id": "geo-d-001",
+    "materia": "geohist",
+    "nivel": "dificil",
+    "enunciado": "A Revolução Francesa começou em:",
+    "alternativas": [
+      "1822",
+      "1500",
+      "1914",
+      "1789"
+    ],
+    "correta": 3
+  },
+  {
+    "id": "geo-d-002",
+    "materia": "geohist",
+    "nivel": "dificil",
+    "enunciado": "A Primeira Guerra Mundial começou em:",
+    "alternativas": [
+      "1945",
+      "1939",
+      "1914",
+      "1889"
+    ],
+    "correta": 2
+  },
+  {
+    "id": "geo-d-003",
+    "materia": "geohist",
+    "nivel": "dificil",
+    "enunciado": "Quem foi o primeiro presidente do Brasil?",
+    "alternativas": [
+      "Deodoro da Fonseca",
+      "Floriano Peixoto",
+      "Juscelino Kubitschek",
+      "Getúlio Vargas"
+    ],
+    "correta": 0
+  },
+  {
+    "id": "geo-d-004",
+    "materia": "geohist",
+    "nivel": "dificil",
+    "enunciado": "Brasília foi inaugurada em qual ano?",
+    "alternativas": [
+      "1950",
+      "1922",
+      "1889",
+      "1960"
+    ],
+    "correta": 3
+  },
+  {
+    "id": "geo-d-005",
+    "materia": "geohist",
+    "nivel": "dificil",
+    "enunciado": "Qual é o país mais populoso da América do Sul?",
+    "alternativas": [
+      "Brasil",
+      "Peru",
+      "Argentina",
+      "Colômbia"
+    ],
+    "correta": 0
+  },
+  {
+    "id": "geo-d-006",
+    "materia": "geohist",
+    "nivel": "dificil",
+    "enunciado": "O Trópico de Capricórnio passa por qual estado brasileiro?",
+    "alternativas": [
+      "Bahia",
+      "Pernambuco",
+      "São Paulo",
+      "Amazonas"
+    ],
+    "correta": 2
+  },
+  {
+    "id": "geo-d-007",
+    "materia": "geohist",
+    "nivel": "dificil",
+    "enunciado": "A Revolução Industrial começou em qual país?",
+    "alternativas": [
+      "Estados Unidos",
+      "Inglaterra",
+      "Brasil",
+      "Japão"
+    ],
+    "correta": 1
+  },
+  {
+    "id": "geo-d-008",
+    "materia": "geohist",
+    "nivel": "dificil",
+    "enunciado": "O Muro de Berlim caiu em:",
+    "alternativas": [
+      "1989",
+      "1961",
+      "1945",
+      "2001"
+    ],
+    "correta": 0
+  },
+  {
+    "id": "geo-d-009",
+    "materia": "geohist",
+    "nivel": "dificil",
+    "enunciado": "Qual é a capital do Japão?",
+    "alternativas": [
+      "Tóquio",
+      "Pequim",
+      "Seul",
+      "Kyoto"
+    ],
+    "correta": 0
+  },
+  {
+    "id": "geo-d-010",
+    "materia": "geohist",
+    "nivel": "dificil",
+    "enunciado": "Qual rio atravessa o Egito?",
+    "alternativas": [
+      "Amazonas",
+      "Danúbio",
+      "Nilo",
+      "Ganges"
+    ],
+    "correta": 2
+  },
+  {
+    "id": "geo-d-011",
+    "materia": "geohist",
+    "nivel": "dificil",
+    "enunciado": "A Inconfidência Mineira teve como líder mais famoso:",
+    "alternativas": [
+      "Zumbi",
+      "Anita Garibaldi",
+      "Tiradentes",
+      "Dom Pedro II"
+    ],
+    "correta": 2
+  },
+  {
+    "id": "geo-d-012",
+    "materia": "geohist",
+    "nivel": "dificil",
+    "enunciado": "Zumbi foi líder de qual quilombo?",
+    "alternativas": [
+      "Ouro Preto",
+      "Canudos",
+      "Palmares",
+      "Quilombo do Leblon"
+    ],
+    "correta": 2
+  },
+  {
+    "id": "ing-f-001",
+    "materia": "ingles",
+    "nivel": "facil",
+    "enunciado": "Como se diz \"cachorro\" em inglês?",
+    "alternativas": [
+      "Fish",
+      "Cat",
+      "Bird",
+      "Dog"
+    ],
+    "correta": 3
+  },
+  {
+    "id": "ing-f-002",
+    "materia": "ingles",
+    "nivel": "facil",
+    "enunciado": "Como se diz \"vermelho\" em inglês?",
+    "alternativas": [
+      "Blue",
+      "Green",
+      "Yellow",
+      "Red"
+    ],
+    "correta": 3
+  },
+  {
+    "id": "ing-f-003",
+    "materia": "ingles",
+    "nivel": "facil",
+    "enunciado": "O que significa \"apple\"?",
+    "alternativas": [
+      "Laranja",
+      "Banana",
+      "Maçã",
+      "Uva"
+    ],
+    "correta": 2
+  },
+  {
+    "id": "ing-f-004",
+    "materia": "ingles",
+    "nivel": "facil",
+    "enunciado": "Como se diz \"obrigado\" em inglês?",
+    "alternativas": [
+      "Thank you",
+      "Please",
+      "Sorry",
+      "Hello"
+    ],
+    "correta": 0
+  },
+  {
+    "id": "ing-f-005",
+    "materia": "ingles",
+    "nivel": "facil",
+    "enunciado": "Qual é o número \"three\"?",
+    "alternativas": [
+      "13",
+      "3",
+      "2",
+      "30"
+    ],
+    "correta": 1
+  },
+  {
+    "id": "ing-f-006",
+    "materia": "ingles",
+    "nivel": "facil",
+    "enunciado": "O que significa \"house\"?",
+    "alternativas": [
+      "Cavalo",
+      "Escola",
+      "Casa",
+      "Carro"
+    ],
+    "correta": 2
+  },
+  {
+    "id": "ing-f-007",
+    "materia": "ingles",
+    "nivel": "facil",
+    "enunciado": "Como se diz \"azul\" em inglês?",
+    "alternativas": [
+      "White",
+      "Brown",
+      "Blue",
+      "Black"
+    ],
+    "correta": 2
+  },
+  {
+    "id": "ing-f-008",
+    "materia": "ingles",
+    "nivel": "facil",
+    "enunciado": "O que significa \"cat\"?",
+    "alternativas": [
+      "Pato",
+      "Rato",
+      "Cachorro",
+      "Gato"
+    ],
+    "correta": 3
+  },
+  {
+    "id": "ing-f-009",
+    "materia": "ingles",
+    "nivel": "facil",
+    "enunciado": "Como se diz \"bom dia\" em inglês?",
+    "alternativas": [
+      "Good morning",
+      "Good afternoon",
+      "Goodbye",
+      "Good night"
+    ],
+    "correta": 0
+  },
+  {
+    "id": "ing-f-010",
+    "materia": "ingles",
+    "nivel": "facil",
+    "enunciado": "O que significa \"book\"?",
+    "alternativas": [
+      "Livro",
+      "Bola",
+      "Lápis",
+      "Caderno"
+    ],
+    "correta": 0
+  },
+  {
+    "id": "ing-f-011",
+    "materia": "ingles",
+    "nivel": "facil",
+    "enunciado": "Como se diz \"sol\" em inglês?",
+    "alternativas": [
+      "Star",
+      "Sky",
+      "Moon",
+      "Sun"
+    ],
+    "correta": 3
+  },
+  {
+    "id": "ing-f-012",
+    "materia": "ingles",
+    "nivel": "facil",
+    "enunciado": "O que significa \"big\"?",
+    "alternativas": [
+      "Grande",
+      "Rápido",
+      "Pequeno",
+      "Bonito"
+    ],
+    "correta": 0
+  },
+  {
+    "id": "ing-m-001",
+    "materia": "ingles",
+    "nivel": "medio",
+    "enunciado": "Complete: \"She ___ a student.\"",
+    "alternativas": [
+      "are",
+      "am",
+      "be",
+      "is"
+    ],
+    "correta": 3
+  },
+  {
+    "id": "ing-m-002",
+    "materia": "ingles",
+    "nivel": "medio",
+    "enunciado": "Complete: \"They ___ playing soccer.\"",
+    "alternativas": [
+      "be",
+      "are",
+      "is",
+      "am"
+    ],
+    "correta": 1
+  },
+  {
+    "id": "ing-m-003",
+    "materia": "ingles",
+    "nivel": "medio",
+    "enunciado": "Qual é o plural de \"child\"?",
+    "alternativas": [
+      "Childes",
+      "Childs",
+      "Childrens",
+      "Children"
+    ],
+    "correta": 3
+  },
+  {
+    "id": "ing-m-004",
+    "materia": "ingles",
+    "nivel": "medio",
+    "enunciado": "O que significa \"Wednesday\"?",
+    "alternativas": [
+      "Sexta-feira",
+      "Domingo",
+      "Quarta-feira",
+      "Segunda-feira"
+    ],
+    "correta": 2
+  },
+  {
+    "id": "ing-m-005",
+    "materia": "ingles",
+    "nivel": "medio",
+    "enunciado": "Como se diz \"janeiro\" em inglês?",
+    "alternativas": [
+      "February",
+      "June",
+      "January",
+      "July"
+    ],
+    "correta": 2
+  },
+  {
+    "id": "ing-m-006",
+    "materia": "ingles",
+    "nivel": "medio",
+    "enunciado": "O que significa \"kitchen\"?",
+    "alternativas": [
+      "Quarto",
+      "Sala",
+      "Cozinha",
+      "Banheiro"
+    ],
+    "correta": 2
+  },
+  {
+    "id": "ing-m-007",
+    "materia": "ingles",
+    "nivel": "medio",
+    "enunciado": "Complete: \"I ___ English every day.\"",
+    "alternativas": [
+      "studying",
+      "studies",
+      "studied to",
+      "study"
+    ],
+    "correta": 3
+  },
+  {
+    "id": "ing-m-008",
+    "materia": "ingles",
+    "nivel": "medio",
+    "enunciado": "Qual é o oposto de \"hot\"?",
+    "alternativas": [
+      "Big",
+      "Warm",
+      "Cold",
+      "Fast"
+    ],
+    "correta": 2
+  },
+  {
+    "id": "ing-m-009",
+    "materia": "ingles",
+    "nivel": "medio",
+    "enunciado": "O que significa \"teacher\"?",
+    "alternativas": [
+      "Professor(a)",
+      "Médico(a)",
+      "Aluno(a)",
+      "Motorista"
+    ],
+    "correta": 0
+  },
+  {
+    "id": "ing-m-010",
+    "materia": "ingles",
+    "nivel": "medio",
+    "enunciado": "Como se pergunta \"Quantos anos você tem?\"",
+    "alternativas": [
+      "How old are you?",
+      "Where are you from?",
+      "How are you?",
+      "What is your name?"
+    ],
+    "correta": 0
+  },
+  {
+    "id": "ing-m-011",
+    "materia": "ingles",
+    "nivel": "medio",
+    "enunciado": "O que significa \"always\"?",
+    "alternativas": [
+      "Hoje",
+      "Nunca",
+      "Às vezes",
+      "Sempre"
+    ],
+    "correta": 3
+  },
+  {
+    "id": "ing-m-012",
+    "materia": "ingles",
+    "nivel": "medio",
+    "enunciado": "Qual é o plural de \"mouse\" (animal)?",
+    "alternativas": [
+      "Meese",
+      "Mousies",
+      "Mice",
+      "Mouses"
+    ],
+    "correta": 2
+  },
+  {
+    "id": "ing-d-001",
+    "materia": "ingles",
+    "nivel": "dificil",
+    "enunciado": "Qual é o passado de \"go\"?",
+    "alternativas": [
+      "Went",
+      "Goed",
+      "Goes",
+      "Gone"
+    ],
+    "correta": 0
+  },
+  {
+    "id": "ing-d-002",
+    "materia": "ingles",
+    "nivel": "dificil",
+    "enunciado": "Qual é o passado de \"eat\"?",
+    "alternativas": [
+      "Eated",
+      "Eaten",
+      "Eats",
+      "Ate"
+    ],
+    "correta": 3
+  },
+  {
+    "id": "ing-d-003",
+    "materia": "ingles",
+    "nivel": "dificil",
+    "enunciado": "Complete: \"Yesterday I ___ to the park.\"",
+    "alternativas": [
+      "going",
+      "go",
+      "goes",
+      "went"
+    ],
+    "correta": 3
+  },
+  {
+    "id": "ing-d-004",
+    "materia": "ingles",
+    "nivel": "dificil",
+    "enunciado": "Complete: \"He ___ watching TV right now.\"",
+    "alternativas": [
+      "be",
+      "is",
+      "are",
+      "was been"
+    ],
+    "correta": 1
+  },
+  {
+    "id": "ing-d-005",
+    "materia": "ingles",
+    "nivel": "dificil",
+    "enunciado": "Complete: \"I have ___ finished my homework.\"",
+    "alternativas": [
+      "since",
+      "already",
+      "yet",
+      "ago"
+    ],
+    "correta": 1
+  },
+  {
+    "id": "ing-d-006",
+    "materia": "ingles",
+    "nivel": "dificil",
+    "enunciado": "Qual frase está no futuro?",
+    "alternativas": [
+      "I will travel tomorrow.",
+      "I am traveling now.",
+      "I traveled yesterday.",
+      "I travel every day."
+    ],
+    "correta": 0
+  },
+  {
+    "id": "ing-d-007",
+    "materia": "ingles",
+    "nivel": "dificil",
+    "enunciado": "Complete: \"She is ___ than her brother.\" (alta)",
+    "alternativas": [
+      "more tall",
+      "tall",
+      "taller",
+      "tallest"
+    ],
+    "correta": 2
+  },
+  {
+    "id": "ing-d-008",
+    "materia": "ingles",
+    "nivel": "dificil",
+    "enunciado": "O que significa \"although\"?",
+    "alternativas": [
+      "Então",
+      "Porque",
+      "Depois",
+      "Embora"
+    ],
+    "correta": 3
+  },
+  {
+    "id": "ing-d-009",
+    "materia": "ingles",
+    "nivel": "dificil",
+    "enunciado": "Complete: \"If it rains, I ___ stay home.\"",
+    "alternativas": [
+      "did",
+      "would have",
+      "will",
+      "am"
+    ],
+    "correta": 2
+  },
+  {
+    "id": "ing-d-010",
+    "materia": "ingles",
+    "nivel": "dificil",
+    "enunciado": "Qual é o particípio de \"write\"?",
+    "alternativas": [
+      "Wrote",
+      "Writed",
+      "Written",
+      "Writing"
+    ],
+    "correta": 2
+  },
+  {
+    "id": "ing-d-011",
+    "materia": "ingles",
+    "nivel": "dificil",
+    "enunciado": "Complete: \"There ___ many books on the table.\"",
+    "alternativas": [
+      "are",
+      "be",
+      "has",
+      "is"
+    ],
+    "correta": 0
+  },
+  {
+    "id": "ing-d-012",
+    "materia": "ingles",
+    "nivel": "dificil",
+    "enunciado": "\"Did you see the movie?\" está em qual tempo?",
+    "alternativas": [
+      "Futuro",
+      "Presente simples",
+      "Passado simples",
+      "Presente contínuo"
+    ],
+    "correta": 2
+  }
+]
