@@ -4,6 +4,7 @@ import { exec } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import express from 'express';
+import compression from 'compression';
 import QRCode from 'qrcode';
 import { Server, matchMaker } from '@colyseus/core';
 import { WebSocketTransport } from '@colyseus/ws-transport';
@@ -12,18 +13,19 @@ import { GameRoom } from './room/GameRoom';
 import { carregarPerguntas } from './questions/bank';
 import { ipLocal } from './net';
 
-export async function iniciarServidor(opts: { porta?: number; rapido?: boolean; abrir?: boolean; silencioso?: boolean; seed?: number; tempos?: Partial<Tempos> } = {}) {
+export async function iniciarServidor(opts: { porta?: number; rapido?: boolean; abrir?: boolean; silencioso?: boolean; seed?: number; tempos?: Partial<Tempos>; urlPublica?: string } = {}) {
   const porta = opts.porta ?? PORTA;
   const banco = carregarPerguntas();
   const chave = randomBytes(4).toString('hex');
   const ip = ipLocal();
-  const urlJogo = `http://${ip}:${porta}`;
+  const urlJogo = opts.urlPublica?.replace(/\/+$/, '') || `http://${ip}:${porta}`;
 
   const app = express();
+  app.use(compression());
   app.use('/api', (_req, res, next) => { res.setHeader('Access-Control-Allow-Origin', '*'); next(); });
   app.get('/api/info', (_req, res) => {
     const sala = salaAtual;
-    res.json({ jogo: 'rpg-educativo', versao: 1, url: urlJogo, jogadores: sala?.sim.players.size ?? 0, etapa: sala?.state.etapa ?? 'lobby' });
+    res.json({ jogo: 'rpg-educativo', versao: 1, url: urlJogo, online: !!opts.urlPublica, jogadores: sala?.sim.players.size ?? 0, etapa: sala?.state.etapa ?? 'lobby' });
   });
   app.get('/api/qr.svg', async (_req, res) => {
     res.type('image/svg+xml').send(await QRCode.toString(urlJogo, { type: 'svg', margin: 1 }));
@@ -42,10 +44,10 @@ export async function iniciarServidor(opts: { porta?: number; rapido?: boolean; 
   const urlTelao = `http://localhost:${porta}/?telao=1&chave=${chave}`;
   if (!opts.silencioso) {
     console.log('\n  🏰 Heróis do Saber pronto!\n');
-    console.log(`  Jogadores (mesmo Wi-Fi): ${urlJogo}`);
+    console.log(`  Jogadores ${opts.urlPublica ? '(link público)  ' : '(mesmo Wi-Fi)'}: ${urlJogo}`);
     console.log(`  Telão (abra neste PC):   ${urlTelao}`);
     console.log(`  ${banco.length} perguntas carregadas${opts.rapido ? ' · MODO RÁPIDO' : ''}\n`);
-    if (rodandoNoWsl() && !/^(192\.168\.|10\.)/.test(ip)) {
+    if (!opts.urlPublica && rodandoNoWsl() && !/^(192\.168\.|10\.)/.test(ip)) {
       console.log('  ⚠️  O servidor está no WSL com rede interna (NAT): os celulares NÃO conseguem');
       console.log('     acessar esse endereço. Ative a rede espelhada do WSL (seção "WSL" do README).\n');
     }
@@ -66,6 +68,7 @@ if (ehPrincipal) {
   const args = process.argv.slice(2);
   iniciarServidor({
     rapido: args.includes('--rapido'),
+    urlPublica: args.find(a => a.startsWith('--url='))?.slice(6),
     abrir: !args.includes('--sem-abrir'),
   }).catch(e => {
     console.error('\n  ❌ Não foi possível iniciar o servidor:\n  ' + (e as Error).message + '\n');

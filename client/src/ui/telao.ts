@@ -7,7 +7,10 @@ export function telaoLobby(raiz: HTMLElement, room: Room) {
   const contador = h('div', { class: 'secao', style: 'text-align:left;font-size:22px' });
   const iniciar = h('button', { class: 'botao verde', style: 'font-size:28px;padding:18px 40px', onclick: () => room.send('admin', { acao: 'iniciar' }) }, '▶ Começar partida');
   const url = h('div', { class: 'url' }, '…');
-  fetch('/api/info').then(r => r.json()).then(j => { url.textContent = j.url.replace('http://', ''); }).catch(() => {});
+  fetch('/api/info').then(r => r.json()).then(j => {
+    url.textContent = j.url.replace(/^https?:\/\//, '');
+    if (j.online) document.getElementById('dica-rede')!.textContent = '🌐 Jogo online: funciona em qualquer rede com internet';
+  }).catch(() => {});
 
   raiz.append(h('div', { class: 'tela' },
     h('h1', { class: 'titulo' }, '🏰 Heróis do Saber'),
@@ -16,7 +19,7 @@ export function telaoLobby(raiz: HTMLElement, room: Room) {
       h('div', {},
         h('div', { class: 'qr' }, h('img', { src: '/api/qr.svg', alt: 'QR code para entrar no jogo' })),
         url,
-        h('div', { class: 'dica' }, 'Todos precisam estar no mesmo Wi-Fi'),
+        h('div', { class: 'dica', id: 'dica-rede' }, 'Todos precisam estar no mesmo Wi-Fi'),
       ),
       h('div', {},
         contador,

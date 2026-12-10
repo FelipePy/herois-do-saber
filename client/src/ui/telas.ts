@@ -9,7 +9,7 @@ const lerNome = () => { try { return localStorage.getItem(LS_NOME) ?? ''; } catc
 /** Tela inicial: apelido (+ servidor no APK). Resolve com a sala conectada. */
 export function telaInicio(raiz: HTMLElement, aoEntrar: (room: Room) => void) {
   const nome = h('input', { class: 'campo', maxlength: 12, placeholder: 'Seu apelido', value: lerNome(), autocomplete: 'off' });
-  const servidor = h('input', { class: 'campo', placeholder: 'Ex.: 192.168.0.10', value: hostPadrao(), inputmode: 'url', autocomplete: 'off', style: 'font-size:18px' });
+  const servidor = h('input', { class: 'campo', placeholder: 'Ex.: 192.168.0.10 ou link do telão', value: hostPadrao(), inputmode: 'url', autocomplete: 'off', style: 'font-size:18px' });
   const erro = h('div', { class: 'erro oculto' });
   const botao = h('button', { class: 'botao', onclick: () => ir() }, '▶ Entrar');
   let procurando: AbortController | null = null;

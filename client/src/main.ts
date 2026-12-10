@@ -36,7 +36,7 @@ class App {
   async iniciar() {
     if (ehTelao) {
       try {
-        this.conectar(await entrar(location.host, { telao: true, chave: params.get('chave') ?? '' }));
+        this.conectar(await entrar(location.origin, { telao: true, chave: params.get('chave') ?? '' }));
       } catch (e) {
         this.mostrarErroFatal(`Não foi possível abrir o telão: ${mensagemErro(e)}`);
       }

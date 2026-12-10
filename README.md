@@ -80,6 +80,19 @@ Se você já tiver JDK 21 e Android SDK instalados, use `scripts/build-apk.sh`.
 Copie o APK para os celulares e instale (permita "instalar apps de fontes desconhecidas").
 O app já leva o jogo dentro dele; só precisa da rede para encontrar o computador servidor.
 
+## Jogar pelo link público (sem configurar rede)
+
+```bash
+npm run online            # ou: scripts/online.sh --rapido
+```
+
+Cria um link temporário `https://….trycloudflare.com` (túnel gratuito da Cloudflare) e o telão mostra o QR code dele.
+Os celulares entram de **qualquer rede com internet**, e não é preciso configurar Wi-Fi, Firewall nem WSL.
+No APK, cole o link no campo de endereço.
+
+Cuidados: precisa de internet durante a partida; os dados passam pela Cloudflare; o link muda a cada vez e
+quem tiver o link consegue entrar enquanto o jogo estiver aberto (o limite de 12 jogadores e o botão ✕ do telão continuam valendo).
+
 ## WSL (Windows Subsystem for Linux)
 
 Por padrão o WSL fica numa rede interna (172.x) que os celulares não enxergam. Para rodar o servidor

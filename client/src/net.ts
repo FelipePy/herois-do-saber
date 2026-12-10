@@ -13,26 +13,34 @@ export function salvarServidor(host: string) {
   try { localStorage.setItem(LS_SERVIDOR, host); } catch { /* sem armazenamento */ }
 }
 
-/** host:porta do servidor de jogo */
+/** Endereço do servidor de jogo (para o navegador, a própria página). */
 export function hostPadrao(): string {
   if (ehApp()) return servidorSalvo();
-  if (location.port === '5173') return `${location.hostname}:${PORTA}`; // vite dev
-  return location.host;
+  if (location.port === '5173') return `http://${location.hostname}:${PORTA}`; // vite dev
+  return location.origin;
 }
 
-function normalizarHost(h: string) {
-  const limpo = h.trim().replace(/^https?:\/\//, '').replace(/^wss?:\/\//, '').replace(/\/.*$/, '');
-  return limpo.includes(':') ? limpo : `${limpo}:${PORTA}`;
+/**
+ * Converte o que a pessoa digitou em um endereço WebSocket.
+ * - "https://xyz.trycloudflare.com" ou "xyz.trycloudflare.com" → wss://xyz.trycloudflare.com
+ * - "192.168.0.10" → ws://192.168.0.10:2567
+ */
+export function endpointWs(entrada: string): string {
+  const t = entrada.trim().replace(/\/+$/, '');
+  const seguro = /^(https|wss):\/\//i.test(t) || (!/^[a-z]+:\/\//i.test(t) && /\.trycloudflare\.com$/i.test(t.split('/')[0]));
+  const host = t.replace(/^[a-z]+:\/\//i, '').replace(/\/.*$/, '');
+  if (seguro) return `wss://${host}`;
+  return `ws://${host.includes(':') ? host : `${host}:${PORTA}`}`;
 }
 
 export async function entrar(host: string, opts: JoinOptions): Promise<Room> {
-  const h = normalizarHost(host);
-  const client = new Client(`ws://${h}`);
-  const room = await comPrazo(client.join('jogo', opts), 8000);
+  const h = endpointWs(host);
+  const client = new Client(h);
+  const room = await comPrazo(client.join('jogo', opts), 10000);
   if (!opts.telao) {
     try { sessionStorage.setItem(SS_TOKEN, JSON.stringify({ host: h, token: room.reconnectionToken })); } catch { /* ok */ }
   }
-  if (ehApp()) salvarServidor(h);
+  if (ehApp()) salvarServidor(host.trim());
   return room;
 }
 
@@ -48,7 +56,7 @@ export async function reconectar(): Promise<Room | null> {
   try { dados = JSON.parse(sessionStorage.getItem(SS_TOKEN) ?? 'null'); } catch { /* ok */ }
   if (!dados) return null;
   try {
-    const room = await comPrazo(new Client(`ws://${dados.host}`).reconnect(dados.token), 6000);
+    const room = await comPrazo(new Client(dados.host).reconnect(dados.token), 6000);
     sessionStorage.setItem(SS_TOKEN, JSON.stringify({ host: dados.host, token: room.reconnectionToken }));
     return room;
   } catch {
@@ -70,7 +78,7 @@ export function mensagemErro(e: unknown): string {
 
 /** Procura o servidor na rede local (usado no APK). */
 export async function procurarNaRede(progresso: (feitos: number, total: number) => void, sinal: AbortSignal): Promise<string | null> {
-  const ultimo = servidorSalvo().split(':')[0];
+  const ultimo = servidorSalvo().replace(/^[a-z]+:\/\//i, '').split(':')[0];
   const prefixos = new Set<string>();
   if (/^\d+\.\d+\.\d+\.\d+$/.test(ultimo)) prefixos.add(ultimo.split('.').slice(0, 3).join('.'));
   ['192.168.0', '192.168.1', '192.168.15', '192.168.100', '192.168.2', '10.0.0', '192.168.43', '172.20.10'].forEach(p => prefixos.add(p));
