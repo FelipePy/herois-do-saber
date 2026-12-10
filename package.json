@@ -9,7 +9,7 @@
     "build": "npm run build -w client",
     "start": "npm run build && tsx server/src/index.ts",
     "start:rapido": "npm run build && tsx server/src/index.ts --rapido",
-    "apk": "bash scripts/build-apk.sh",
+    "apk": "bash scripts/criar-apk.sh",
     "dev:server": "npm run dev -w server",
     "dev:client": "npm run dev -w client"
   },

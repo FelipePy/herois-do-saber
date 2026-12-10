@@ -67,13 +67,15 @@ Geografia/História e Inglês, nos níveis fácil, médio e difícil). Para adic
 
 ## APK Android
 
-Pré-requisitos (uma vez): **JDK 21** e **Android SDK** (só as command-line tools, não precisa do Android Studio).
-O script `scripts/build-apk.sh` explica o que falta, se algo não estiver instalado.
+No Linux ou WSL, um comando faz tudo:
 
 ```bash
-npm install
-npm run apk          # gera ./herois-do-saber.apk
+scripts/criar-apk.sh     # ou: npm run apk  →  gera ./herois-do-saber.apk
 ```
+
+Na primeira vez, o script baixa o Java (JDK 21) e o Android SDK (cerca de 1 GB) para `~/.herois-do-saber-tools`,
+sem precisar de sudo nem de Android Studio. Nas próximas vezes, reaproveita tudo e leva menos de um minuto.
+Se você já tiver JDK 21 e Android SDK instalados, use `scripts/build-apk.sh`.
 
 Copie o APK para os celulares e instale (permita "instalar apps de fontes desconhecidas").
 O app já leva o jogo dentro dele; só precisa da rede para encontrar o computador servidor.
