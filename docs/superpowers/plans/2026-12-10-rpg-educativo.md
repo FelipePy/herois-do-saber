@@ -68,44 +68,44 @@ capacitor.config.json, android/ (gerado)
 
 ### Tarefa 1: Fundação + dados e regras em `shared/` (TDD)
 **Produz:** `calcularStats(classId: ClassId, equip: Partial<Record<Slot, ItemData>>): Stats`; `gerarItem(fase: number, rng: Rng, minRarity?: Rarity): ItemData`; `raridadeSorteada(fase, rng): Rarity`; `danoFinal(base: number, atacante: Stats, tipo: 'fisico'|'magico', alvoReducao: number): number`; `validarBanco(qs: unknown): Question[]` (lança `Error` com id); `class BaralhoPerguntas { constructor(banco: Question[], nivel: Nivel, rng: Rng); proxima(): Question }`.
-- [ ] Testes: afinidade aplica +30% só na classe da tag; stats somam itens; raridade média sobe com a fase (1000 sorteios fase 1 vs 5); baralho não repete até esgotar e alterna matérias; validarBanco rejeita `correta` fora do intervalo e ids duplicados; danoFinal nunca < 1.
-- [ ] Rodar `npx vitest run shared` → FAIL; implementar; → PASS. Commit.
+- [x] Testes: afinidade aplica +30% só na classe da tag; stats somam itens; raridade média sobe com a fase (1000 sorteios fase 1 vs 5); baralho não repete até esgotar e alterna matérias; validarBanco rejeita `correta` fora do intervalo e ids duplicados; danoFinal nunca < 1.
+- [x] Rodar `npx vitest run shared` → FAIL; implementar; → PASS. Commit.
 
 ### Tarefa 2: Banco de perguntas
-- [ ] `scripts/gerar-perguntas-mat.ts` gera matemática para 3 níveis; perguntas de Português, Ciências, Geografia/História e Inglês escritas à mão.
-- [ ] Teste: `content/perguntas.json` passa em `validarBanco` e tem ≥ 8 perguntas por matéria por nível. Commit.
+- [x] `scripts/gerar-perguntas-mat.ts` gera matemática para 3 níveis; perguntas de Português, Ciências, Geografia/História e Inglês escritas à mão.
+- [x] Teste: `content/perguntas.json` passa em `validarBanco` e tem ≥ 8 perguntas por matéria por nível. Commit.
 
 ### Tarefa 3: Servidor — sala, lobby e etapas
 **Consome:** Tarefa 1. **Produz:** sala `jogo`; mensagens de `protocol.ts`; estado `GameState { etapa, fase, tempoRestante, pausado, zonaRaio, zonaX, zonaY, players, monsters, projs, loots, chests, obstacles, vencedor }`.
-- [ ] onJoin valida apelido/limite/etapa; telão entra com `{telao:true, chave}`.
-- [ ] Máquina de etapas com tempos de `constants.ts`; reconexão 60s; volta ao lobby se todos saírem.
-- [ ] Commit.
+- [x] onJoin valida apelido/limite/etapa; telão entra com `{telao:true, chave}`.
+- [x] Máquina de etapas com tempos de `constants.ts`; reconexão 60s; volta ao lobby se todos saírem.
+- [x] Commit.
 
 ### Tarefa 4: Simulação — movimento, monstros, poderes, loot, baús, perguntas, arena
-- [ ] Movimento com colisão contra obstáculos e limites; IA de monstros (vagar/perseguir/atacar), respawn até o limite.
-- [ ] Ataque básico automático; 3 poderes por classe (projétil, área, investida, buff, cura, muralha, clones); status (lento, congelado, preso, escudo, invisível, urso, invulnerável, protegido).
-- [ ] Drops e coleta automática; mochila/equipar; baús dourados com pergunta; botão ❓ carrega superpoder; loja (poção, pergaminho).
-- [ ] Arena: PvP, zona encolhendo, fantasminha, vencedor com desempate; pódio com prêmios.
-- [ ] Commit.
+- [x] Movimento com colisão contra obstáculos e limites; IA de monstros (vagar/perseguir/atacar), respawn até o limite.
+- [x] Ataque básico automático; 3 poderes por classe (projétil, área, investida, buff, cura, muralha, clones); status (lento, congelado, preso, escudo, invisível, urso, invulnerável, protegido).
+- [x] Drops e coleta automática; mochila/equipar; baús dourados com pergunta; botão ❓ carrega superpoder; loja (poção, pergaminho).
+- [x] Arena: PvP, zona encolhendo, fantasminha, vencedor com desempate; pódio com prêmios.
+- [x] Commit.
 
 ### Tarefa 5: Teste de integração com 12 bots
-- [ ] `server/test/match.test.ts`: sobe servidor em porta aleatória com modo rápido, 12 bots entram, telão inicia, bots se movem/usam poderes/respondem; espera `etapa === 'podio'`; verifica exatamente 1 vencedor; verifica que nenhuma mensagem de pergunta contém `correta`; 13º jogador é recusado.
-- [ ] Commit.
+- [x] `server/test/match.test.ts`: sobe servidor em porta aleatória com modo rápido, 12 bots entram, telão inicia, bots se movem/usam poderes/respondem; espera `etapa === 'podio'`; verifica exatamente 1 vencedor; verifica que nenhuma mensagem de pergunta contém `correta`; 13º jogador é recusado.
+- [x] Commit.
 
 ### Tarefa 6: Cliente — conexão, lobby, mundo, HUD, controles
-- [ ] Tela de conexão (navegador conecta direto ao host da página; APK procura na rede / IP digitado).
-- [ ] Lobby: apelido, classe, cor, nível; lista de jogadores.
-- [ ] WorldScene: câmera segue jogador, mapa por tema, sprites emoji, barras de vida, números de dano com estrelas, efeitos dos poderes, zona da arena, fantasminha.
-- [ ] Controles: joystick virtual + botões (celular), teclado (PC). HUD: vida, superpoder, moedas, cronômetro, fase.
-- [ ] Pergunta (modal 15s), mochila (equipar com seta ↑), loja, pódio. Commit.
+- [x] Tela de conexão (navegador conecta direto ao host da página; APK procura na rede / IP digitado).
+- [x] Lobby: apelido, classe, cor, nível; lista de jogadores.
+- [x] WorldScene: câmera segue jogador, mapa por tema, sprites emoji, barras de vida, números de dano com estrelas, efeitos dos poderes, zona da arena, fantasminha.
+- [x] Controles: joystick virtual + botões (celular), teclado (PC). HUD: vida, superpoder, moedas, cronômetro, fase.
+- [x] Pergunta (modal 15s), mochila (equipar com seta ↑), loja, pódio. Commit.
 
 ### Tarefa 7: Telão
-- [ ] Lobby com QR + endereço + jogadores + botão Iniciar; partida com mapa inteiro, ranking; Pausar/Expulsar. Commit.
+- [x] Lobby com QR + endereço + jogadores + botão Iniciar; partida com mapa inteiro, ranking; Pausar/Expulsar. Commit.
 
 ### Tarefa 8: Scripts e APK
-- [ ] `scripts/iniciar.sh` / `iniciar.bat` (instala, builda, sobe e abre telão).
-- [ ] Capacitor: `capacitor.config.json` (appId `br.rpgeducativo.app`, `androidScheme: http`, cleartext), `npx cap add android`, orientação paisagem; `scripts/build-apk.sh` checa JDK/SDK e roda `./gradlew assembleDebug`.
-- [ ] README com instruções. Commit.
+- [x] `scripts/iniciar.sh` / `iniciar.bat` (instala, builda, sobe e abre telão).
+- [x] Capacitor: `capacitor.config.json` (appId `br.rpgeducativo.app`, `androidScheme: http`, cleartext), `npx cap add android`, orientação paisagem; `scripts/build-apk.sh` checa JDK/SDK e roda `./gradlew assembleDebug`.
+- [x] README com instruções. Commit.
 
 ### Tarefa 9: Verificação final
-- [ ] `npm test` verde; `npm run build` ok; servidor sobe e cliente carrega no navegador (smoke manual com 2 abas).
+- [x] `npm test` verde; `npm run build` ok; servidor sobe e cliente carrega no navegador (smoke manual com 2 abas).

@@ -1,0 +1,111 @@
+# 🏰 Heróis do Saber
+
+RPG 2D educativo para crianças de 9 a 14 anos, para até **12 jogadores na mesma rede Wi-Fi**.
+Cada criança escolhe um herói, explora **5 fases** derrotando monstros e abrindo baús com perguntas,
+monta sua build com os itens que achar e, no fim, todos se enfrentam na **Arena** até sobrar um campeão.
+
+Funciona no **navegador** (computador, tablet e celular) e como **app Android (APK)**.
+
+## Como jogar (para o adulto)
+
+1. No computador que vai ser o "servidor" (e de preferência ligado a um projetor ou TV):
+   - **Windows:** instale o [Node.js 20+](https://nodejs.org) e dê dois cliques em `scripts\iniciar.bat`.
+   - **Linux/macOS:** `scripts/iniciar.sh`
+   - Se o Windows perguntar sobre o Firewall, marque **Redes privadas** e clique em **Permitir**.
+2. O **telão** abre sozinho no navegador com um **QR code** e o endereço (ex.: `192.168.0.10:2567`).
+3. As crianças, no mesmo Wi-Fi, apontam a câmera para o QR code (ou digitam o endereço no navegador).
+   No APK, tocam em **Procurar jogo na rede** ou digitam o endereço.
+4. Cada um escolhe herói, cor e nível das perguntas. Quando todos estiverem prontos, clique em **▶ Começar partida** no telão.
+5. No telão você pode **Pausar**, **Encerrar** e remover jogadores (✕ no lobby).
+
+Uma partida dura cerca de 20 minutos: 5 fases de 2min30 → loja (30s) → arena.
+
+### Controles
+
+| | Celular | Computador |
+|---|---|---|
+| Andar | arrastar o dedo no lado esquerdo | WASD ou setas |
+| Poderes | botões grandes à direita | 1, 2, 3 |
+| Pergunta (carrega o Superpoder) | ❓ | Q |
+| Poção | 🧪 | E |
+| Mochila | 🎒 | I |
+
+O ataque básico é automático: o herói mira sozinho no inimigo mais próximo.
+
+### Regras principais
+
+- **Classes:** Mago, Guerreiro, Arqueiro, Druida, Ninja e Elementalista. Cada um tem 2 poderes com recarga e 1 **Superpoder**.
+- **Superpoder:** só carrega acertando perguntas (3 acertos = carga cheia). A carga é levada para a arena.
+- **Baús dourados 🎁:** abrem uma pergunta. Acertou = item **Épico/Lendário**; errou = item comum e mostra a resposta certa.
+- **Itens:** Arma, Armadura, Amuleto e Botas. Itens que combinam com a sua classe dão **+30%**. Uma seta ⬆ mostra os itens melhores que o seu.
+- **Nas fases ninguém ataca ninguém**: quem cai volta em 3 segundos.
+- **Na arena** vale tudo. Quem é derrotado vira um fantasminha 👻 e assiste. Depois de um tempo, a zona segura começa a fechar.
+- Errar pergunta **nunca** tira vida nem itens.
+
+## Perguntas
+
+Ficam em [`content/perguntas.json`](content/perguntas.json) (209 perguntas: Matemática, Português, Ciências,
+Geografia/História e Inglês, nos níveis fácil, médio e difícil). Para adicionar uma pergunta, copie um bloco e mude:
+
+```json
+{
+  "id": "minha-001",
+  "materia": "ciencias",
+  "nivel": "facil",
+  "enunciado": "Qual é o maior animal do planeta?",
+  "alternativas": ["Baleia-azul", "Elefante", "Girafa", "Tubarão"],
+  "correta": 0
+}
+```
+
+- `materia`: `matematica`, `portugues`, `ciencias`, `geohist` ou `ingles`
+- `nivel`: `facil` (9–10 anos), `medio` (11–12) ou `dificil` (13–14)
+- `alternativas`: 3 ou 4 opções. `correta` é a posição da certa, **começando do 0**.
+- O `id` não pode repetir. Se houver erro no arquivo, o servidor avisa qual pergunta corrigir.
+
+> `scripts/gerar-perguntas.ts` foi usado para criar o banco inicial. **Não** rode de novo depois de editar o JSON: ele sobrescreve o arquivo.
+
+## APK Android
+
+Pré-requisitos (uma vez): **JDK 21** e **Android SDK** (só as command-line tools, não precisa do Android Studio).
+O script `scripts/build-apk.sh` explica o que falta, se algo não estiver instalado.
+
+```bash
+npm install
+npm run apk          # gera ./herois-do-saber.apk
+```
+
+Copie o APK para os celulares e instale (permita "instalar apps de fontes desconhecidas").
+O app já leva o jogo dentro dele; só precisa da rede para encontrar o computador servidor.
+
+## WSL (Windows Subsystem for Linux)
+
+Se o servidor rodar **dentro do WSL**, os celulares não conseguem acessá-lo (o WSL fica numa rede interna).
+Opções:
+
+1. **Mais simples:** rode `scripts\iniciar.bat` direto no Windows.
+2. Ou ative a rede espelhada do WSL: crie `%UserProfile%\.wslconfig` com
+   ```ini
+   [wsl2]
+   networkingMode=mirrored
+   ```
+   rode `wsl --shutdown`, abra o WSL de novo e libere a porta 2567 no Firewall do Windows.
+
+## Desenvolvimento
+
+```bash
+npm install
+npm test                 # testes de regras + partida com 12 bots
+npm run dev:server       # servidor em modo rápido (fases de 20s) com recarga automática
+npm run dev:client       # cliente com Vite em http://localhost:5173
+npm run start:rapido     # build + servidor em modo rápido
+```
+
+Estrutura:
+
+- `shared/` — regras e dados (classes, itens, monstros, dano, perguntas). Sem dependências.
+- `server/` — Colyseus (servidor autoritativo, 20 ticks/s), simulação em `server/src/sim/`.
+- `client/` — Phaser 3 (mundo) + interface em HTML/CSS (menus, perguntas, mochila, telão). `client/android/` é o projeto Capacitor.
+- `docs/superpowers/` — especificação e plano de implementação.
+
+A arte usa emojis do sistema e formas desenhadas no código, então a aparência dos personagens varia um pouco entre Android, iOS e Windows.

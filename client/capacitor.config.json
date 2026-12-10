@@ -1,0 +1,12 @@
+{
+  "appId": "br.heroisdosaber.app",
+  "appName": "Heróis do Saber",
+  "webDir": "dist",
+  "server": {
+    "androidScheme": "http",
+    "cleartext": true
+  },
+  "android": {
+    "allowMixedContent": true
+  }
+}

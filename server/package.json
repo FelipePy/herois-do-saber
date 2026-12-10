@@ -1,6 +1,6 @@
 {
   "name": "@rpg/server", "version": "0.1.0", "private": true, "type": "module",
-  "scripts": { "start": "tsx src/index.ts", "dev": "tsx watch src/index.ts -- --rapido" },
+  "scripts": { "start": "tsx src/index.ts", "dev": "tsx watch src/index.ts --rapido --sem-abrir" },
   "dependencies": {
     "@rpg/shared": "*",
     "colyseus": "0.16.5",

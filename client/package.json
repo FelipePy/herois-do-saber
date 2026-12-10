@@ -1,6 +1,22 @@
 {
-  "name": "@rpg/client", "version": "0.1.0", "private": true, "type": "module",
-  "scripts": { "dev": "vite", "build": "vite build" },
-  "dependencies": { "@rpg/shared": "*", "phaser": "3.90.0", "colyseus.js": "0.16.22", "@colyseus/schema": "3.0.76" },
-  "devDependencies": { "vite": "6.4.6" }
+  "name": "@rpg/client",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.6.11",
+    "@capacitor/core": "^7.6.11",
+    "@colyseus/schema": "3.0.76",
+    "@rpg/shared": "*",
+    "colyseus.js": "0.16.22",
+    "phaser": "3.90.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.6.11",
+    "vite": "6.4.6"
+  }
 }

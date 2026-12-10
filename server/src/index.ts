@@ -1,7 +1,7 @@
 import { randomBytes } from 'node:crypto';
 import { createServer } from 'node:http';
 import { exec } from 'node:child_process';
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import express from 'express';
 import QRCode from 'qrcode';
@@ -41,16 +41,25 @@ export async function iniciarServidor(opts: { porta?: number; rapido?: boolean; 
 
   const urlTelao = `http://localhost:${porta}/?telao=1&chave=${chave}`;
   if (!opts.silencioso) {
-    console.log('\n  🎮 RPG Educativo pronto!\n');
+    console.log('\n  🏰 Heróis do Saber pronto!\n');
     console.log(`  Jogadores (mesmo Wi-Fi): ${urlJogo}`);
     console.log(`  Telão (abra neste PC):   ${urlTelao}`);
     console.log(`  ${banco.length} perguntas carregadas${opts.rapido ? ' · MODO RÁPIDO' : ''}\n`);
+    if (rodandoNoWsl()) {
+      console.log('  ⚠️  Parece que o servidor está rodando dentro do WSL. Os celulares NÃO conseguem');
+      console.log('     acessar esse endereço. Rode o scripts\\iniciar.bat direto no Windows, ou veja');
+      console.log('     a seção "WSL" do README.\n');
+    }
   }
   if (opts.abrir) {
     const cmd = process.platform === 'win32' ? `start "" "${urlTelao}"` : process.platform === 'darwin' ? `open "${urlTelao}"` : `xdg-open "${urlTelao}"`;
     exec(cmd, () => {});
   }
   return { gameServer, sala: salaAtual, chave, porta, urlJogo, urlTelao, fechar: () => gameServer.gracefullyShutdown(false) };
+}
+
+function rodandoNoWsl() {
+  try { return /microsoft/i.test(readFileSync('/proc/version', 'utf8')); } catch { return false; }
 }
 
 const ehPrincipal = process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1];

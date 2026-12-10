@@ -28,7 +28,7 @@ function normalizarHost(h: string) {
 export async function entrar(host: string, opts: JoinOptions): Promise<Room> {
   const h = normalizarHost(host);
   const client = new Client(`ws://${h}`);
-  const room = await client.join('jogo', opts);
+  const room = await comPrazo(client.join('jogo', opts), 8000);
   if (!opts.telao) {
     try { sessionStorage.setItem(SS_TOKEN, JSON.stringify({ host: h, token: room.reconnectionToken })); } catch { /* ok */ }
   }
@@ -36,12 +36,19 @@ export async function entrar(host: string, opts: JoinOptions): Promise<Room> {
   return room;
 }
 
+function comPrazo<T>(p: Promise<T>, ms: number): Promise<T> {
+  return new Promise((ok, falha) => {
+    const t = setTimeout(() => falha(new Error('network timeout')), ms);
+    p.then(v => { clearTimeout(t); ok(v); }, e => { clearTimeout(t); falha(e); });
+  });
+}
+
 export async function reconectar(): Promise<Room | null> {
   let dados: { host: string; token: string } | null = null;
   try { dados = JSON.parse(sessionStorage.getItem(SS_TOKEN) ?? 'null'); } catch { /* ok */ }
   if (!dados) return null;
   try {
-    const room = await new Client(`ws://${dados.host}`).reconnect(dados.token);
+    const room = await comPrazo(new Client(`ws://${dados.host}`).reconnect(dados.token), 6000);
     sessionStorage.setItem(SS_TOKEN, JSON.stringify({ host: dados.host, token: room.reconnectionToken }));
     return room;
   } catch {
@@ -55,7 +62,7 @@ export function esquecerSessao() {
 
 export function mensagemErro(e: unknown): string {
   const msg = (e as any)?.message ?? String(e);
-  if (/ECONNREFUSED|Failed to fetch|NetworkError|network|connect|ws:|WebSocket|1006|Load failed/i.test(msg) || !msg) {
+  if (/ECONNREFUSED|Failed to fetch|NetworkError|network|timeout|connect|ws:|WebSocket|1006|Load failed/i.test(msg) || !msg) {
     return 'Não achei o jogo. Confira se você está no mesmo Wi-Fi do computador.';
   }
   return msg;
