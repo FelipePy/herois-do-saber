@@ -1,4 +1,4 @@
-import { RAIO_JOGADOR, TEMAS, gerarItem, type MonsterDef, type PowerDef } from '@rpg/shared';
+import { RAIO_JOGADOR, TEMAS, type MonsterDef, type PowerDef } from '@rpg/shared';
 import { MonsterState } from '../schema';
 import type { Sim } from './Sim';
 import { causarDano, criarProjetil } from './combate';
@@ -15,6 +15,10 @@ export interface MonsterData {
   aggro: boolean;
   ultimoAtacante?: string;
   t: { lento: number; congelado: number; preso: number };
+  /** presente só no chefão */
+  chefe?: { ajuda: Map<string, number>; proxRajada: number; proxLeque: number; proxInvocar: number; cor: number };
+  /** monstro invocado pelo chefão */
+  lacaio?: boolean;
 }
 
 const AGGRO = 320;
@@ -32,23 +36,29 @@ function sortearDef(sim: Sim): MonsterDef {
   return lista[0];
 }
 
-export function spawnMonstro(sim: Sim, distMinJogadores: number) {
+export function spawnMonstro(sim: Sim, distMinJogadores: number, perto?: { x: number; y: number }) {
   const def = sortearDef(sim);
   const jogadores = [...sim.players.values()].map(p => p.s);
   const centro = { x: sim.state.mapaW / 2, y: sim.state.mapaH / 2 };
-  const pos = pontoLivre(sim.rng, sim.state.mapaW, sim.state.mapaH, sim.obstaculos, def.raio, [centro, ...jogadores], distMinJogadores);
-  const escala = 1 + 0.5 * (sim.fase - 1);
+  const pos = perto
+    ? { x: perto.x + (sim.rng() - 0.5) * 160, y: perto.y + (sim.rng() - 0.5) * 160 }
+    : pontoLivre(sim.rng, sim.state.mapaW, sim.state.mapaH, sim.obstaculos, def.raio, [centro, ...jogadores], distMinJogadores);
+  if (perto) resolverColisao(pos, def.raio, sim.obstaculos, sim.state.mapaW, sim.state.mapaH);
+  const nivel = sim.nivel;
+  const escala = 1 + 0.5 * (nivel - 1);
   const s = new MonsterState();
   s.id = sim.id('m');
   s.tipo = def.id;
   s.icone = def.icone;
+  s.sprite = def.sprite;
+  s.tint = def.tint;
   s.x = Math.round(pos.x); s.y = Math.round(pos.y);
   s.raio = def.raio;
   s.vidaMax = s.vida = Math.round(def.vida * escala);
   sim.state.monsters.set(s.id, s);
   sim.monsters.set(s.id, {
-    s, def, dano: def.dano * (1 + 0.35 * (sim.fase - 1)), spawnX: s.x, spawnY: s.y, alvoX: s.x, alvoY: s.y,
-    proxVagar: 0, proxAtaque: 0, aggro: false, t: { lento: 0, congelado: 0, preso: 0 },
+    s, def, dano: def.dano * (1 + 0.35 * (nivel - 1)), spawnX: s.x, spawnY: s.y, alvoX: s.x, alvoY: s.y,
+    proxVagar: 0, proxAtaque: 0, aggro: !!perto, t: { lento: 0, congelado: 0, preso: 0 }, lacaio: !!perto,
   });
 }
 
@@ -62,12 +72,15 @@ export function matarMonstro(sim: Sim, m: MonsterData) {
   sim.monsters.delete(m.s.id);
   sim.state.monsters.delete(m.s.id);
   sim.fx.push({ t: 'queda', x: m.s.x, y: m.s.y });
+  if (m.chefe) { sim.chefeDerrotado(m); return; }
   const killer = m.ultimoAtacante ? sim.players.get(m.ultimoAtacante) : undefined;
+  const nivel = sim.nivel;
   if (killer) {
     killer.s.monstros++;
-    killer.s.moedas += m.def.moedas * sim.fase + Math.floor(sim.rng() * 2);
+    killer.s.moedas += Math.round(m.def.moedas * nivel) + Math.floor(sim.rng() * 2);
   }
-  if (sim.rng() < m.def.chanceItem) sim.soltarLoot(m.s.x, m.s.y, gerarItem(sim.fase, sim.rng), killer?.s.id ?? '');
+  if (!m.lacaio && sim.rng() < m.def.chanceItem * sim.config.chanceDrop) sim.soltarLoot(m.s.x, m.s.y, sim.novoItem(), killer?.s.id ?? '');
+  else if (!m.lacaio && sim.rng() < 0.02 * sim.config.chanceDrop) sim.soltarPoder(m.s.x, m.s.y, sim.sortearPoder(killer), killer?.s.id ?? '');
 }
 
 const projMonstro = (cor: number, alcance: number): PowerDef => ({ nome: 'tiro', icone: '', kind: 'projetil', cor, recarga: 0, vel: 300, raio: 9, alcance });
@@ -77,7 +90,7 @@ export function atualizarMonstros(sim: Sim, dt: number) {
   const jogadores = [...sim.players.values()].filter(p => p.s.vivo && !sim.protegido(p) && a >= p.t.invis);
 
   for (const m of sim.monsters.values()) {
-    if (a < m.t.congelado) continue;
+    if (m.chefe || a < m.t.congelado) continue;
     const s = m.s;
     let alvo: (typeof jogadores)[number] | null = null;
     let melhor = m.aggro ? DESISTE : AGGRO;
@@ -126,7 +139,7 @@ export function atualizarMonstros(sim: Sim, dt: number) {
     s.y = Math.round(s.y * 10) / 10;
   }
 
-  if (a >= sim.proxSpawn) {
+  if (a >= sim.proxSpawn && !sim.state.emChefe) {
     sim.proxSpawn = a + 1;
     if (sim.monsters.size < limiteMonstros(sim)) spawnMonstro(sim, 450);
   }

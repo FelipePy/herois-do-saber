@@ -1,4 +1,4 @@
-import { AFINIDADE } from './constants';
+import { AFINIDADE, RARIDADE_PADRAO } from './constants';
 import { CLASSES } from './data/classes';
 import { ESPECIAL_IDS, ITEM_BASES, MULT_RARIDADE, SUFIXO_RARIDADE } from './data/items';
 import { pick, type Rng } from './rng';
@@ -25,15 +25,19 @@ export function danoFinal(base: number, atacante: Stats, tipo: TipoDano, reducao
   return Math.max(1, Math.round(base * (1 + stat / 100) * (1 - reducao)));
 }
 
-export function raridadeSorteada(fase: number, rng: Rng): Rarity {
+/** Sorteia a raridade. `fase` é o nível de poder (1..5): quanto maior, mais itens raros.
+ *  `base` são os pesos na fase 1 (comum, raro, épico, lendário). */
+export function raridadeSorteada(fase: number, rng: Rng, base: readonly number[] = RARIDADE_PADRAO): Rarity {
   const f = Math.max(0, Math.min(4, fase - 1));
   const pesos: [Rarity, number][] = [
-    ['comum', 60 - 10 * f],
-    ['raro', 28 + 3 * f],
-    ['epico', 10 + 5 * f],
-    ['lendario', 2 + 2 * f],
+    ['comum', Math.max(0, base[0] * (1 - f / 6))],
+    ['raro', base[1] * (1 + f * 0.107)],
+    ['epico', base[2] * (1 + f * 0.5)],
+    ['lendario', base[3] * (1 + f)],
   ];
-  let r = rng() * 100;
+  const total = pesos.reduce((t, [, p]) => t + p, 0);
+  if (total <= 0) return 'comum';
+  let r = rng() * total;
   for (const [rar, p] of pesos) {
     if ((r -= p) < 0) return rar;
   }
@@ -43,8 +47,8 @@ export function raridadeSorteada(fase: number, rng: Rng): Rarity {
 const ORDEM: Rarity[] = ['comum', 'raro', 'epico', 'lendario'];
 let contadorItens = 0;
 
-export function gerarItem(fase: number, rng: Rng, minRarity: Rarity = 'comum'): ItemData {
-  let raridade = raridadeSorteada(fase, rng);
+export function gerarItem(fase: number, rng: Rng, minRarity: Rarity = 'comum', pesos?: readonly number[]): ItemData {
+  let raridade = raridadeSorteada(fase, rng, pesos);
   if (ORDEM.indexOf(raridade) < ORDEM.indexOf(minRarity)) raridade = minRarity;
   const base = pick(rng, ITEM_BASES);
   const mult = MULT_RARIDADE[raridade] * (1 + 0.25 * (Math.max(1, fase) - 1));

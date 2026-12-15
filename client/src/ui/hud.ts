@@ -1,7 +1,8 @@
 import type { Room } from 'colyseus.js';
-import { CLASSES, NUM_FASES, TEMAS, TEMA_ARENA, type ClassId } from '@rpg/shared';
-import type { WorldScene } from '../scenes/WorldScene';
+import { CLASSES, PODERES, TEMAS, TEMA_ARENA, alcanceMira, type ClassId, type PowerDef } from '@rpg/shared';
+import type { MiraVis, WorldScene } from '../scenes/WorldScene';
 import { fmtTempo, h } from './dom';
+import { abrirMenuComandos, acoesDe, aoMudarComandos, apertada, dicaComandos, ouvirEntradas } from './comandos';
 
 const ehToque = () => matchMedia('(pointer: coarse)').matches || 'ontouchstart' in window;
 
@@ -14,7 +15,8 @@ export function montarHud(raiz: HTMLElement, room: Room, cena: WorldScene, acoes
   // ---------- topo
   const barraVida = h('i');
   const textoVida = h('b');
-  const superSeg = [h('i'), h('i'), h('i')];
+  const superFill = [h('b'), h('b'), h('b')];
+  const superSeg = superFill.map(b => h('i', {}, b));
   const moedas = h('span');
   const pocoes = h('span');
   const fase = h('div', { class: 'fase' });
@@ -32,24 +34,91 @@ export function montarHud(raiz: HTMLElement, room: Room, cena: WorldScene, acoes
     h('div', { class: 'hud-dir' }, btnMochila, mini),
   );
 
+  // ---------- mira
+  const ARRASTE_MAX = 80;
+  type Mira = Omit<MiraVis, 'slot'>;
+  const poderNoSlot = (slot: 0 | 1 | 2): PowerDef | undefined => {
+    const eu = room.state.players.get(room.sessionId);
+    return eu ? PODERES[[eu.pw0, eu.pw1, eu.pw2][slot]] : undefined;
+  };
+  const lancar = (slot: 0 | 1 | 2, m: Mira | null) => {
+    if (m?.manual) room.send('poder', { slot, dx: m.dx, dy: m.dy, dist: m.dist });
+    else room.send('poder', { slot });
+  };
+
+  /** Botão-alavanca: aperta, arrasta para mirar (aparece a mira no chão) e solta para lançar.
+   *  Soltar sem arrastar = mira automática no inimigo mais perto. */
+  function alavanca(el: HTMLElement, pino: HTMLElement, aoMudar: (m: Mira) => void, aoSoltar: (m: Mira | null) => void) {
+    let id: number | null = null, x0 = 0, y0 = 0;
+    let m: Mira = { dx: 0, dy: 0, dist: 0, manual: false };
+    el.addEventListener('pointerdown', e => {
+      e.preventDefault();
+      if (id !== null) return;
+      id = e.pointerId; x0 = e.clientX; y0 = e.clientY;
+      el.setPointerCapture(e.pointerId);
+      el.classList.add('mirando');
+      m = { dx: 0, dy: 0, dist: 0, manual: false };
+      aoMudar(m);
+    });
+    el.addEventListener('pointermove', e => {
+      if (e.pointerId !== id) return;
+      const dx = e.clientX - x0, dy = e.clientY - y0, d = Math.hypot(dx, dy);
+      m = d > 14 ? { dx: dx / d, dy: dy / d, dist: Math.min(1, d / ARRASTE_MAX), manual: true } : { dx: 0, dy: 0, dist: 0, manual: false };
+      const k = Math.min(d, ARRASTE_MAX) * 0.35;
+      pino.style.transform = d > 14 ? `translate(${(dx / d) * k}px, ${(dy / d) * k}px)` : '';
+      aoMudar(m);
+    });
+    const fim = (e: PointerEvent, cancelou: boolean) => {
+      if (e.pointerId !== id) return;
+      id = null;
+      el.classList.remove('mirando');
+      pino.style.transform = '';
+      aoSoltar(cancelou ? null : m);
+    };
+    el.addEventListener('pointerup', e => fim(e, false));
+    el.addEventListener('pointercancel', e => fim(e, true));
+  }
+
   // ---------- botões de ação
   const mkPoder = (slot: 0 | 1 | 2, tecla: string) => {
     const cd = h('div', { class: 'cd' });
     const num = h('div', { class: 'num' });
-    const ic = h('span');
+    const ic = h('span', { class: 'pino' });
     const b = h('button', { class: `poder${slot === 2 ? ' super-btn' : ''}` }, ic, cd, num, h('span', { class: 'tecla' }, tecla));
-    b.addEventListener('pointerdown', e => { e.preventDefault(); room.send('poder', { slot }); });
+    alavanca(b, ic,
+      m => { cena.mira = { slot, ...m }; },
+      m => { cena.mira = null; if (m) lancar(slot, m); });
     return { b, cd, num, ic };
   };
   const p0 = mkPoder(0, '1'), p1 = mkPoder(1, '2'), p2 = mkPoder(2, '3');
+
+  // ataque básico: segurar para atirar; arrastar para escolher a direção
+  const icAtaque = h('span', { class: 'pino' }, '⚔️');
+  const btnAtaque = h('button', { class: 'poder ataque', title: 'Ataque (segure)' }, icAtaque);
+  let ultAtaque = '';
+  const enviarAtaque = (ativo: boolean, m: Mira | null) => {
+    const chave = !ativo ? 'off' : m?.manual ? `${m.dx.toFixed(2)},${m.dy.toFixed(2)}` : 'auto';
+    if (chave === ultAtaque) return;
+    ultAtaque = chave;
+    room.send('atacar', ativo && m?.manual ? { ativo, dx: m.dx, dy: m.dy } : { ativo });
+  };
+  alavanca(btnAtaque, icAtaque,
+    m => { cena.mira = { slot: -1, ...m }; enviarAtaque(true, m); },
+    () => { cena.mira = null; enviarAtaque(false, null); });
   const qtdPocao = h('span', { class: 'qtd' });
   const btnPergunta = h('button', { class: 'poder peq', title: 'Pergunta (Q)' }, '❓', h('span', { class: 'tecla' }, 'Q'));
   const btnPocao = h('button', { class: 'poder peq', title: 'Poção (E)' }, '🧪', qtdPocao, h('span', { class: 'tecla' }, 'E'));
   btnPergunta.addEventListener('pointerdown', e => { e.preventDefault(); room.send('pedirPergunta'); });
   btnPocao.addEventListener('pointerdown', e => { e.preventDefault(); room.send('pocao'); });
-  const acoesBox = h('div', { class: 'acoes' }, btnPergunta, btnPocao, h('span'), p0.b, p1.b, p2.b);
+  const acoesBox = h('div', { class: 'acoes' }, btnPergunta, btnPocao, h('span'), h('span'), p0.b, p1.b, p2.b, btnAtaque);
+  if (!ehToque()) btnAtaque.classList.add('oculto');
 
   const centro = h('div', { class: 'estado-meio' });
+  const chefeNome = h('div', { class: 'nm' });
+  const chefeVida = h('i');
+  const chefeTexto = h('b');
+  const chefeBox = h('div', { class: 'chefe-barra oculto' }, chefeNome, h('div', { class: 'b' }, chefeVida, chefeTexto),
+    h('div', { class: 'dica' }, 'Ajude a derrotar o chefão para ganhar um item especial!'));
 
   // ---------- joystick
   const joy = h('div', { class: 'joystick' });
@@ -86,44 +155,73 @@ export function montarHud(raiz: HTMLElement, room: Room, cena: WorldScene, acoes
   joy.addEventListener('pointerup', soltar);
   joy.addEventListener('pointercancel', soltar);
 
-  // ---------- teclado
-  const teclas = new Set<string>();
-  const onKeyDown = (e: KeyboardEvent) => {
-    if ((e.target as HTMLElement)?.tagName === 'INPUT') return;
-    const k = e.key.toLowerCase();
-    if (e.repeat && !['w', 'a', 's', 'd', 'arrowup', 'arrowdown', 'arrowleft', 'arrowright'].includes(k)) return;
-    teclas.add(k);
-    if (document.querySelector('.fundo-modal')) return; // modal aberto trata as próprias teclas
-    if (k === '1' || k === 'j') room.send('poder', { slot: 0 });
-    if (k === '2' || k === 'k') room.send('poder', { slot: 1 });
-    if (k === '3' || k === 'l') room.send('poder', { slot: 2 });
-    if (k === 'q') room.send('pedirPergunta');
-    if (k === 'e') room.send('pocao');
-    if (k === 'i' || k === 'tab') { e.preventDefault(); acoes.abrirMochila(); }
+  // ---------- computador: teclado e mouse configuráveis (menu ⌨️ Comandos)
+  let mouse: { cx: number; cy: number } | null = null;
+  const miraMouse = (slot: -1 | 0 | 1 | 2): Mira => {
+    const eu = cena.minhaPos();
+    if (!mouse || !eu) return { dx: 0, dy: 0, dist: 0, manual: false };
+    const w = cena.telaParaMundo(mouse.cx, mouse.cy);
+    const dx = w.x - eu.x, dy = w.y - eu.y, d = Math.hypot(dx, dy) || 1;
+    const def = slot === -1 ? classe().basico : poderNoSlot(slot);
+    const alc = def ? (def.kind === 'projetil' ? def.alcance ?? 400 : alcanceMira(def)) : 0;
+    return { dx: dx / d, dy: dy / d, dist: alc > 0 ? Math.min(1, d / alc) : 1, manual: true };
   };
-  const onKeyUp = (e: KeyboardEvent) => teclas.delete(e.key.toLowerCase());
-  window.addEventListener('keydown', onKeyDown);
-  window.addEventListener('keyup', onKeyUp);
-  window.addEventListener('blur', () => teclas.clear());
+  const SLOT_ACAO: Record<string, 0 | 1 | 2> = { poder1: 0, poder2: 1, poder3: 2 };
+  let teclaMira: 0 | 1 | 2 | null = null;
+  const entradas = ouvirEntradas({
+    mouse: (cx, cy) => { mouse = { cx, cy }; },
+    apertou: codigo => {
+      if (document.querySelector('.fundo-modal')) return; // modal aberto trata as próprias teclas
+      for (const a of acoesDe('arena', codigo)) {
+        if (a in SLOT_ACAO) teclaMira = SLOT_ACAO[a];
+        if (a === 'pergunta') room.send('pedirPergunta');
+        if (a === 'pocao') room.send('pocao');
+        if (a === 'mochila') acoes.abrirMochila();
+      }
+    },
+    soltou: codigo => {
+      for (const a of acoesDe('arena', codigo)) {
+        if (a in SLOT_ACAO && teclaMira === SLOT_ACAO[a]) {
+          lancar(teclaMira, miraMouse(teclaMira));
+          teclaMira = null;
+          cena.mira = null;
+        }
+      }
+    },
+  });
+  const teclas = entradas.apertados;
+  const segura = (a: string) => apertada('arena', a, teclas);
 
-  const elementos: HTMLElement[] = [topo, acoesBox, centro];
+  const btnComandos = h('button', { class: 'btn-redondo', title: 'Comandos do teclado e mouse', onclick: () => abrirMenuComandos('arena') }, '⌨️');
+  const dica = h('div', { class: 'teclas-dica' }, dicaComandos('arena'));
+  const pararDica = aoMudarComandos(() => { dica.textContent = dicaComandos('arena'); });
+  const elementos: HTMLElement[] = [topo, acoesBox, centro, chefeBox];
   if (ehToque()) elementos.unshift(joy);
-  else elementos.push(h('div', { class: 'teclas-dica' }, 'Andar: WASD/setas · Poderes: 1 2 3 · Pergunta: Q · Poção: E · Mochila: I'));
+  else { elementos.push(dica); topo.querySelector('.hud-dir')?.prepend(btnComandos); }
   raiz.append(...elementos);
 
   // envio do movimento (só quando muda, no máx. 20x/s)
   let ultimo = { x: 0, y: 0 }, ultimoEnvio = 0;
   function lerMovimento() {
     let x = vetorJoy.x, y = vetorJoy.y;
-    if (teclas.has('a') || teclas.has('arrowleft')) x -= 1;
-    if (teclas.has('d') || teclas.has('arrowright')) x += 1;
-    if (teclas.has('w') || teclas.has('arrowup')) y -= 1;
-    if (teclas.has('s') || teclas.has('arrowdown')) y += 1;
+    if (segura('esquerda')) x -= 1;
+    if (segura('direita')) x += 1;
+    if (segura('cima')) y -= 1;
+    if (segura('baixo')) y += 1;
     const l = Math.hypot(x, y);
     if (l > 1) { x /= l; y /= l; }
     if (document.querySelector('.fundo-modal.bloqueia')) { x = 0; y = 0; }
     x = Math.round(x * 20) / 20; y = Math.round(y * 20) / 20;
     cena.input2 = { x, y };
+    // mira do computador
+    if (!ehToque()) {
+      const atacando = segura('ataque');
+      if (teclaMira !== null) cena.mira = { slot: teclaMira, ...miraMouse(teclaMira) };
+      else if (atacando) cena.mira = { slot: -1, ...miraMouse(-1) };
+      else if (cena.mira?.slot === -1) cena.mira = null;
+      if (atacando && !document.querySelector('.fundo-modal.bloqueia')) enviarAtaque(true, miraMouse(-1));
+      else enviarAtaque(false, null);
+    }
     const agora = performance.now();
     if ((x !== ultimo.x || y !== ultimo.y) && agora - ultimoEnvio > 50) {
       ultimo = { x, y }; ultimoEnvio = agora;
@@ -144,6 +242,12 @@ export function montarHud(raiz: HTMLElement, room: Room, cena: WorldScene, acoes
       ctx.strokeStyle = '#ff5a6e'; ctx.lineWidth = 2;
       ctx.beginPath(); ctx.arc(st.zonaX * sx, st.zonaY * sy, st.zonaR * sx, 0, Math.PI * 2); ctx.stroke();
     }
+    if (st.chefe) {
+      const b = st.monsters.get(st.chefe);
+      if (b) { ctx.fillStyle = '#ff3355'; ctx.beginPath(); ctx.arc(b.x * sx, b.y * sy, 6, 0, Math.PI * 2); ctx.fill(); }
+    }
+    ctx.fillStyle = '#ffe066';
+    st.orbes?.forEach((o: any) => { ctx.beginPath(); ctx.arc(o.x * sx, o.y * sy, 3, 0, Math.PI * 2); ctx.fill(); });
     ctx.fillStyle = '#ffc21a';
     st.chests.forEach((c: any) => { ctx.fillRect(c.x * sx - 3, c.y * sy - 3, 6, 6); });
     st.players.forEach((p: any) => {
@@ -163,29 +267,43 @@ export function montarHud(raiz: HTMLElement, room: Room, cena: WorldScene, acoes
     const pct = Math.max(0, eu.vida / Math.max(1, eu.vidaMax));
     barraVida.style.width = `${pct * 100}%`;
     textoVida.textContent = `❤️ ${Math.ceil(Math.max(0, eu.vida))} / ${eu.vidaMax}`;
-    superSeg.forEach((s, i) => s.classList.toggle('on', eu.superCarga > i));
+    superSeg.forEach((s, i) => {
+      s.classList.toggle('on', eu.superCarga >= i + 1);
+      superFill[i].style.width = `${Math.max(0, Math.min(1, eu.superCarga - i)) * 100}%`;
+    });
     moedas.textContent = `🪙 ${eu.moedas}`;
     pocoes.textContent = `🧪 ${eu.pocoes}`;
     qtdPocao.textContent = String(eu.pocoes);
 
-    if (st.etapa === 'fase') fase.textContent = `Fase ${st.fase}/${NUM_FASES} · ${TEMAS[st.tema]?.nome ?? ''}`;
+    if (st.etapa === 'fase' && st.emChefe) fase.textContent = `Fase ${st.fase}/${st.numFases} · 👑 Chefão`;
+    else if (st.etapa === 'fase') fase.textContent = `Fase ${st.fase}/${st.numFases} · ${TEMAS[st.tema]?.nome ?? ''}`;
     else if (st.etapa === 'loja') fase.textContent = '🛒 Loja';
     else if (st.etapa === 'arena') fase.textContent = `⚔️ ${TEMA_ARENA.nome}${st.tempo > 0 ? ' · zona fecha em' : ''}`;
     tempo.textContent = st.etapa === 'arena' && st.tempo <= 0 ? '🔥' : fmtTempo(st.tempo);
     tempo.classList.toggle('alerta', st.tempo > 0 && st.tempo <= 10);
 
     const setPoder = (pw: typeof p0, i: 0 | 1, cdAtual: number, cdMax: number) => {
-      pw.ic.textContent = c.poderes[i].icone;
-      pw.b.title = c.poderes[i].nome;
+      const def = poderNoSlot(i) ?? c.poderes[i];
+      pw.ic.textContent = def.icone;
+      pw.b.title = def.nome;
       pw.cd.style.setProperty('--p', `${Math.min(100, (cdAtual / Math.max(0.1, cdMax)) * 100)}%`);
       pw.num.textContent = cdAtual > 0 ? String(Math.ceil(cdAtual)) : '';
     };
     setPoder(p0, 0, eu.cd0, eu.cdMax0);
     setPoder(p1, 1, eu.cd1, eu.cdMax1);
-    p2.ic.textContent = c.poderes[2].icone;
-    p2.b.title = `${c.poderes[2].nome} (Superpoder)`;
+    const sup = poderNoSlot(2) ?? c.poderes[2];
+    p2.ic.textContent = sup.icone;
+    p2.b.title = `${sup.nome} (Superpoder)`;
     p2.b.classList.toggle('vazio', eu.superCarga < 3);
-    p2.num.textContent = eu.superCarga < 3 ? `${eu.superCarga}/3` : '';
+    p2.num.textContent = eu.superCarga < 3 ? `${Math.floor(eu.superCarga)}/3` : '';
+
+    const chefe = st.chefe ? st.monsters.get(st.chefe) : null;
+    chefeBox.classList.toggle('oculto', !chefe);
+    if (chefe) {
+      chefeNome.textContent = `👑 ${st.chefeNome}`;
+      chefeVida.style.width = `${Math.max(0, chefe.vida / Math.max(1, chefe.vidaMax)) * 100}%`;
+      chefeTexto.textContent = `${Math.ceil(Math.max(0, chefe.vida))} / ${chefe.vidaMax}`;
+    }
 
     const emCombate = st.etapa === 'fase' || st.etapa === 'arena';
     acoesBox.classList.toggle('oculto', !emCombate || eu.fantasma);
@@ -209,8 +327,10 @@ export function montarHud(raiz: HTMLElement, room: Room, cena: WorldScene, acoes
     atualizar,
     destruir() {
       clearInterval(intervaloMov);
-      window.removeEventListener('keydown', onKeyDown);
-      window.removeEventListener('keyup', onKeyUp);
+      entradas.parar();
+      pararDica();
+      if (ultAtaque && ultAtaque !== 'off') room.send('atacar', { ativo: false });
+      cena.mira = null;
       cena.input2 = { x: 0, y: 0 };
     },
   };

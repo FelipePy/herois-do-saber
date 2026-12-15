@@ -44,4 +44,33 @@ for _ in $(seq 1 40); do
 done
 [ -n "$URL" ] || { tail -5 "$LOG"; falha "Não consegui criar o link público (sem internet?)."; }
 
+# O cloudflared mostra o link ALGUNS SEGUNDOS ANTES de ele existir no DNS. Se alguém abrir o link nesse
+# intervalo, o roteador/provedor guarda a resposta "esse site não existe" por minutos e o link parece quebrado
+# para todo mundo daquela rede. Por isso esperamos o link ficar pronto ANTES de mostrá-lo, perguntando a um
+# DNS público pela internet (DNS sobre HTTPS) — sem consultar o DNS da rede local.
+HOST="${URL#https://}"
+dns_pronto() {
+  curl -s -m 5 -H 'accept: application/dns-json' "https://cloudflare-dns.com/dns-query?name=$HOST&type=A" | grep -q '"Answer"' \
+    || curl -s -m 5 "https://dns.google/resolve?name=$HOST&type=A" | grep -q '"Answer"'
+}
+printf "▶ Esperando o link ficar pronto na internet"
+PRONTO=""
+for _ in $(seq 1 90); do
+  if grep -q "Registered tunnel connection" "$LOG" && dns_pronto; then PRONTO=1; break; fi
+  kill -0 $CF_PID 2>/dev/null || { echo; tail -5 "$LOG"; falha "O cloudflared parou. Confira a internet e tente de novo."; }
+  printf "."
+  sleep 1
+done
+echo
+if [ -z "$PRONTO" ]; then
+  echo "⚠️  Não consegui confirmar que o link está pronto (o DNS público pode estar bloqueado nesta rede)."
+  echo "    Esperando mais 20 segundos por segurança…"
+  sleep 20
+fi
+# alguns segundos a mais para o endereço chegar aos outros servidores de DNS
+sleep 5
+echo "✅ Link pronto: $URL"
+echo "   Se algum celular disser que o site não existe, espere 1 a 2 minutos e tente de novo"
+echo "   (ou desligue e ligue o Wi-Fi/dados do celular)."
+
 npx tsx server/src/index.ts --url="$URL" --sem-abrir "$@"

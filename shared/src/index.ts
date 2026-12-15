@@ -7,3 +7,6 @@ export * from './protocol';
 export * from './data/classes';
 export * from './data/items';
 export * from './data/monsters';
+export * from './data/poderes';
+export * from './plataforma';
+export * from './alcance';

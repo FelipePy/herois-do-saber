@@ -36,7 +36,8 @@ export function endpointWs(entrada: string): string {
 export async function entrar(host: string, opts: JoinOptions): Promise<Room> {
   const h = endpointWs(host);
   const client = new Client(h);
-  const room = await comPrazo(client.join('jogo', opts), 10000);
+  // pelo túnel (wss) a conexão é mais lenta: espera mais antes de desistir
+  const room = await comPrazo(client.join('jogo', opts), h.startsWith('wss') ? 30000 : 10000);
   if (!opts.telao) {
     try { sessionStorage.setItem(SS_TOKEN, JSON.stringify({ host: h, token: room.reconnectionToken })); } catch { /* ok */ }
   }
@@ -51,17 +52,33 @@ function comPrazo<T>(p: Promise<T>, ms: number): Promise<T> {
   });
 }
 
+/**
+ * Tentativa de reconexão em andamento. Nunca começamos outra enquanto ela não termina:
+ * pelo túnel, uma tentativa "atrasada" ainda pode dar certo e gastar o token — uma segunda tentativa
+ * com o mesmo token daria "reconnection token invalid".
+ */
+let tentativa: Promise<Room | null> | null = null;
+/** Sala que reconectou depois que a espera da chamada anterior já tinha acabado (não pode se perder). */
+let pronta: Room | null = null;
+
 export async function reconectar(): Promise<Room | null> {
   let dados: { host: string; token: string } | null = null;
   try { dados = JSON.parse(sessionStorage.getItem(SS_TOKEN) ?? 'null'); } catch { /* ok */ }
   if (!dados) return null;
-  try {
-    const room = await comPrazo(new Client(dados.host).reconnect(dados.token), 6000);
-    sessionStorage.setItem(SS_TOKEN, JSON.stringify({ host: dados.host, token: room.reconnectionToken }));
-    return room;
-  } catch {
-    return null;
+  const { host, token } = dados;
+  if (pronta) { const r = pronta; pronta = null; return r; }
+  if (!tentativa) {
+    tentativa = new Client(host).reconnect(token).then(room => {
+      try { sessionStorage.setItem(SS_TOKEN, JSON.stringify({ host, token: room.reconnectionToken })); } catch { /* ok */ }
+      pronta = room;
+      return room;
+    }, () => null).finally(() => { tentativa = null; });
   }
+  // espera um pouco; se ainda não respondeu, a mesma tentativa continua valendo na próxima chamada
+  const atual = tentativa;
+  const r = await comPrazo(atual, host.startsWith('wss') ? 15000 : 6000).catch(() => null);
+  if (r && pronta === r) pronta = null;
+  return r;
 }
 
 export function esquecerSessao() {

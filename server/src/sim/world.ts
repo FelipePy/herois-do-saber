@@ -1,4 +1,4 @@
-import { ARENA, MAPA, TEMAS, TEMA_ARENA, mulberry32, pick, range, type Rng } from '@rpg/shared';
+import { ARENA, MAPA, TEMAS, TEMA_ARENA, mulberry32, range, type ObstaculoDef, type Rng } from '@rpg/shared';
 import { ObstacleState } from '../schema';
 
 export interface Circulo { x: number; y: number; r: number }
@@ -33,22 +33,37 @@ export function colide(x: number, y: number, raio: number, obst: Obstaculos): bo
   return false;
 }
 
+/** Primeiro obstáculo que encosta no círculo dado. */
+export function obstaculoEm<T extends Circulo>(x: number, y: number, raio: number, obst: Iterable<T>): T | null {
+  for (const o of obst) if (dist2(x, y, o.x, o.y) < (raio + o.r) ** 2) return o;
+  return null;
+}
+
 let obstId = 0;
-function criarObstaculo(x: number, y: number, r: number, icone: string, temp = false) {
+function criarObstaculo(x: number, y: number, r: number, tipo: string, temp = false, vida = 0) {
   const o = new ObstacleState();
   o.id = `o${++obstId}`;
-  o.x = Math.round(x); o.y = Math.round(y); o.r = Math.round(r); o.icone = icone; o.temp = temp;
+  o.x = Math.round(x); o.y = Math.round(y); o.r = Math.round(r); o.tipo = tipo; o.temp = temp;
+  o.vida = o.vidaMax = Math.round(vida);
   return o;
+}
+
+function sortearObstaculo(rng: Rng, lista: ObstaculoDef[]): ObstaculoDef {
+  const total = lista.reduce((t, d) => t + d.peso, 0);
+  let r = rng() * total;
+  for (const d of lista) if ((r -= d.peso) < 0) return d;
+  return lista[0];
 }
 export { criarObstaculo };
 
-/** Gera obstáculos para uma fase (tema 0..4) ou arena (tema 5). */
-export function gerarMapa(tema: number, seed: number): { w: number; h: number; obstaculos: ObstacleState[] } {
+/** Gera obstáculos para uma fase (tema 0..4) ou arena (tema 5). `fase` escala a vida dos destrutíveis. */
+export function gerarMapa(tema: number, seed: number, nivel = 1): { w: number; h: number; obstaculos: ObstacleState[] } {
   const rng = mulberry32(seed);
   const arena = tema >= TEMAS.length;
   const { w, h } = arena ? ARENA : MAPA;
-  const icones = arena ? TEMA_ARENA.obstaculos : TEMAS[tema].obstaculos;
-  const qtd = arena ? 14 : 45;
+  const defs = arena ? TEMA_ARENA.obstaculos : TEMAS[tema].obstaculos;
+  const escala = 1 + 0.5 * (nivel - 1);
+  const qtd = arena ? 16 : 48;
   const obst: ObstacleState[] = [];
   const cx = w / 2, cy = h / 2;
   let tentativas = 0;
@@ -57,7 +72,10 @@ export function gerarMapa(tema: number, seed: number): { w: number; h: number; o
     const x = range(rng, r + 40, w - r - 40), y = range(rng, r + 40, h - r - 40);
     if (dist(x, y, cx, cy) < (arena ? 220 : 260)) continue;
     if (obst.some(o => dist(x, y, o.x, o.y) < o.r + r + 70)) continue;
-    obst.push(criarObstaculo(x, y, r, pick(rng, icones)));
+    const d = sortearObstaculo(rng, defs);
+    // destrutíveis são menores
+    const raio = d.vida ? Math.min(r, 30) : r;
+    obst.push(criarObstaculo(x, y, raio, d.tipo, false, d.vida ? d.vida * escala : 0));
   }
   return { w, h, obstaculos: obst };
 }

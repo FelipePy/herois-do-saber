@@ -3,7 +3,7 @@ export type Slot = 'arma' | 'armadura' | 'amuleto' | 'botas';
 export type Rarity = 'comum' | 'raro' | 'epico' | 'lendario';
 export type Nivel = 'facil' | 'medio' | 'dificil';
 export type Materia = 'matematica' | 'portugues' | 'ciencias' | 'geohist' | 'ingles';
-export type Etapa = 'lobby' | 'fase' | 'loja' | 'arena' | 'podio';
+export type Etapa = 'lobby' | 'fase' | 'loja' | 'arena' | 'podio' | 'castelo';
 export type TipoDano = 'fisico' | 'magico';
 export type StatusTipo = 'lento' | 'congelado' | 'preso';
 export type BuffTipo = 'escudo' | 'invis' | 'urso' | 'clones';
@@ -48,6 +48,8 @@ export interface PowerDef {
   qtd?: number;
   /** abertura total do leque em radianos */
   leque?: number;
+  /** atravessa os inimigos */
+  perfura?: boolean;
   /** raio de explosão ao acertar */
   explode?: number;
   // área
@@ -56,10 +58,16 @@ export interface PowerDef {
   /** distância do centro da área à frente do jogador (0 = segue o jogador) */
   distancia?: number;
   status?: { tipo: StatusTipo; dur: number };
+  /** elemento do poder: fogo derrete gelo e queima arbustos, gelo racha pedras */
+  elemento?: 'fogo' | 'gelo';
   // investida
   dist?: number;
   invul?: number;
   empurra?: number;
+  /** teleporte: atravessa obstáculos */
+  teleporte?: boolean;
+  /** quebra obstáculos destrutíveis pelo caminho */
+  quebra?: boolean;
   // buff
   buff?: { tipo: BuffTipo; dur: number };
   /** fração da vida máxima */
@@ -70,6 +78,8 @@ export interface ClassDef {
   id: ClassId;
   nome: string;
   icone: string;
+  /** nome base da animação no atlas de sprites (ex.: wizzard_m) */
+  sprite: string;
   descricao: string;
   tipoDano: TipoDano;
   base: Stats;

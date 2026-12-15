@@ -1,0 +1,5 @@
+dungeon.png — "16x16 DungeonTileset II" v1.7 por 0x72 (Robert)
+https://0x72.itch.io/dungeontileset-ii
+Licença: CC0 1.0 (domínio público) — https://creativecommons.org/publicdomain/zero/1.0/
+
+Os quadros "ninja_*" (antes lizard_m) foram redesenhados para este jogo no mesmo estilo (16x28).

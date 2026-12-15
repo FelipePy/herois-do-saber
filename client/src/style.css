@@ -14,6 +14,11 @@
 }
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 html, body { margin: 0; height: 100%; overflow: hidden; background: var(--roxo); overscroll-behavior: none; touch-action: none; user-select: none; -webkit-user-select: none; }
+/* o iPhone aumenta as letras na horizontal (deixava os botões gigantes) */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+/* touch-action não é herdado: controles e jogo não podem dar zoom nem rolar */
+#jogo, #jogo canvas, .acoes, .acoes *, .joystick, .hud-topo, .hud-topo *, .chefe-barra, .estado-meio { touch-action: none; }
+button { touch-action: manipulation; }
 #jogo, #jogo canvas { position: fixed; inset: 0; }
 #ui { position: fixed; inset: 0; pointer-events: none; z-index: 10; }
 #ui > * { pointer-events: auto; }
@@ -76,7 +81,8 @@ input, select { font: inherit; }
 .barra > i { position: absolute; inset: 0; width: 100%; background: linear-gradient(#5dffa8, #20b96a); transition: width 0.15s; }
 .barra > b { position: absolute; inset: 0; text-align: center; font-size: 14px; line-height: 18px; text-shadow: 0 1px 2px #000; }
 .super { display: flex; gap: 4px; margin-top: 6px; }
-.super i { flex: 1; height: 10px; border-radius: 5px; background: rgba(255, 255, 255, 0.15); }
+.super i { flex: 1; height: 10px; border-radius: 5px; background: rgba(255, 255, 255, 0.15); position: relative; overflow: hidden; }
+.super i > b { position: absolute; inset: 0 auto 0 0; width: 0; background: linear-gradient(90deg, #ffe066, #ff9f1a); opacity: 0.75; transition: width 0.2s; }
 .super i.on { background: linear-gradient(90deg, #ffe066, #ff9f1a); box-shadow: 0 0 8px #ffb300; }
 .info { display: flex; gap: 12px; margin-top: 6px; font-weight: 800; font-size: 16px; }
 .relogio { text-align: center; }
@@ -89,7 +95,10 @@ input, select { font: inherit; }
 .minimapa { border-radius: 10px; background: rgba(26, 16, 51, 0.75); border: 2px solid rgba(255, 255, 255, 0.2); }
 
 .acoes { position: absolute; right: max(12px, env(safe-area-inset-right)); bottom: max(12px, env(safe-area-inset-bottom)); display: grid;
-  grid-template-columns: repeat(3, auto); grid-template-rows: auto auto; gap: 10px; align-items: end; }
+  grid-template-columns: repeat(4, auto); grid-template-rows: auto auto; gap: 10px; align-items: end; }
+.poder .pino { display: inline-block; pointer-events: none; }
+.poder.mirando { border-color: #fff; box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.35), var(--sombra); transform: scale(1.06); }
+.poder.ataque { width: clamp(68px, 21vmin, 108px); height: clamp(68px, 21vmin, 108px); background: radial-gradient(circle at 35% 30%, #ff8a80, #c62828); border-color: #ffcdd2; }
 .poder { width: clamp(56px, 17vmin, 88px); height: clamp(56px, 17vmin, 88px); border-radius: 50%; font-size: clamp(26px, 8vmin, 40px); position: relative;
   background: radial-gradient(circle at 35% 30%, #7c5cd6, #3d2a6b); border: 4px solid rgba(255, 255, 255, 0.4); box-shadow: var(--sombra); overflow: hidden; }
 .poder:active { transform: scale(0.93); }
@@ -202,3 +211,178 @@ input, select { font: inherit; }
 
 @keyframes encolhe { from { transform: scaleX(1); } to { transform: scaleX(0); } }
 .selo { position: absolute; top: -6px; right: -8px; background: var(--verde); color: #08351f; font-size: 13px; font-weight: 900; border-radius: 999px; padding: 2px 6px; }
+
+/* ---------- retratos em pixel art ---------- */
+.retrato { display: inline-block; vertical-align: middle; width: calc(16px * var(--e)); height: calc(28px * var(--e)); background-repeat: no-repeat;
+  background-size: calc(512px * var(--e)) calc(512px * var(--e)); image-rendering: pixelated;
+  background-position: calc(var(--x) * var(--e) * -1) calc(var(--y) * var(--e) * -1); animation: retrato 0.7s steps(4) infinite; }
+@keyframes retrato { to { background-position: calc((var(--x) + 64px) * var(--e) * -1) calc(var(--y) * var(--e) * -1); } }
+.classe .ic .retrato { filter: drop-shadow(0 3px 0 rgba(0, 0, 0, 0.35)); }
+.retratos { display: flex; gap: 14px; justify-content: center; margin-top: 8px; }
+
+/* ---------- letreiro (chefão) ---------- */
+.banner { position: absolute; top: 26%; left: 50%; transform: translate(-50%, -50%); text-align: center; pointer-events: none; z-index: 30;
+  animation: banner-entra 0.45s cubic-bezier(.2, 1.6, .4, 1); transition: opacity 0.4s, transform 0.4s; width: 92%; }
+.banner .t { font-size: clamp(30px, 6vw, 58px); font-weight: 900; color: var(--dourado); text-shadow: 0 4px 0 #1a1033, 0 0 24px rgba(255, 120, 0, 0.7); }
+.banner .s { font-size: clamp(16px, 2.4vw, 22px); font-weight: 800; margin-top: 4px; text-shadow: 0 2px 0 #1a1033; }
+.banner.sai { opacity: 0; transform: translate(-50%, -70%); }
+@keyframes banner-entra { from { transform: translate(-50%, -50%) scale(0.3); opacity: 0; } }
+
+/* ---------- barra do chefão ---------- */
+.chefe-barra { position: absolute; top: calc(max(8px, env(safe-area-inset-top)) + 74px); left: 50%; transform: translateX(-50%); width: min(520px, 70vw);
+  text-align: center; pointer-events: none; }
+.chefe-barra .nm { font-weight: 900; font-size: 16px; color: #ffe066; text-shadow: 0 2px 0 #1a1033; }
+.chefe-barra .b { position: relative; height: 18px; border-radius: 9px; background: #3a1020; border: 2px solid #ffc21a; overflow: hidden; margin-top: 2px; }
+.chefe-barra .b > i { position: absolute; inset: 0; width: 100%; background: linear-gradient(#ff7a8a, #d81b40); transition: width 0.08s; }
+.chefe-barra .b > s.rastro { position: absolute; inset: 0; width: 100%; background: linear-gradient(#ffcc80, #ff8f00); transition: width 0.55s ease-in 0.35s; }
+.chefe-barra .b.bateu { animation: barra-bateu 0.18s; }
+@keyframes barra-bateu { 0% { box-shadow: 0 0 0 3px #fff, 0 0 18px #fff; transform: scale(1.03); } 100% { box-shadow: none; transform: none; } }
+.chefe-barra .b > b { position: absolute; inset: 0; font-size: 12px; line-height: 14px; text-shadow: 0 1px 2px #000; }
+.chefe-barra .dica { font-size: 13px; font-weight: 700; margin-top: 2px; text-shadow: 0 1px 2px #000; }
+.oculto.chefe-barra { display: none; }
+
+/* ---------- mochila: melhor item e poderes ---------- */
+.item.campeao { box-shadow: 0 0 0 2px var(--dourado), 0 0 14px rgba(255, 194, 26, 0.45); }
+.trofeu-item { position: absolute; top: -10px; left: 10px; background: var(--dourado); color: #2b1d4e; font-size: 12px; font-weight: 900; padding: 1px 8px; border-radius: 999px; }
+.poderes-slots { grid-template-columns: repeat(3, 1fr); }
+.poder-slot { border-color: rgba(177, 136, 255, 0.6); }
+.poder-slot.eh-super, .poder-card.eh-super { border-color: #ffc21a; }
+.poder-card { border-color: rgba(177, 136, 255, 0.6); }
+.poder-card.equipado { background: rgba(124, 92, 214, 0.25); }
+
+/* ---------- opções da partida (telão) ---------- */
+.painel.config { margin-top: 16px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px 14px; text-align: left; padding: 14px; }
+.config .cfg-titulo, .config .cfg-sub, .config .cfg-rars, .config .linha, .config .dica { grid-column: 1 / -1; }
+.config .cfg-titulo { font-weight: 900; font-size: 18px; }
+.config .cfg-sub { font-size: 13px; opacity: 0.8; margin-top: 4px; }
+.config label { display: flex; flex-direction: column; gap: 3px; font-size: 13px; font-weight: 800; }
+.cfg-rars { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.campo-sel, .campo-num { font: inherit; font-size: 15px; padding: 6px 8px; border-radius: 10px; border: 2px solid rgba(255, 255, 255, 0.25); background: #1a1033; color: var(--texto); width: 100%; }
+
+/* ---------- abas da mochila ---------- */
+.abas { display: flex; gap: 8px; justify-content: center; margin: -2px 0 12px; }
+.aba { position: relative; padding: 10px 22px; border-radius: 999px; font-weight: 900; font-size: 17px; background: rgba(255, 255, 255, 0.1); border: 3px solid transparent; }
+.aba.sel { background: rgba(255, 194, 26, 0.2); border-color: var(--dourado); }
+.selo-aba { position: absolute; top: -6px; right: -4px; background: var(--verde); color: #10301f; font-size: 12px; border-radius: 999px; padding: 1px 7px; }
+
+/* ---------- modo Castelo ---------- */
+.config .cfg-modo { grid-column: 1 / -1; }
+.config.modo-castelo .so-arena { display: none; }
+.coracoes { display: flex; gap: 2px; font-size: 22px; flex-wrap: wrap; max-width: 260px; }
+.coracoes .vazio { opacity: 0.6; }
+.habs { display: flex; gap: 6px; font-size: 24px; align-items: center; }
+.hab.bloqueada { filter: grayscale(1); opacity: 0.35; }
+.acoes.castelo { grid-template-columns: repeat(3, auto); }
+.poder.pulo { background: radial-gradient(circle at 35% 30%, #81d4fa, #1565c0); border-color: #e1f5fe; }
+
+/* ---------- menu de comandos ---------- */
+.comandos-lista { display: flex; flex-direction: column; gap: 6px; }
+.comando { display: grid; grid-template-columns: 1fr 120px 120px; gap: 8px; align-items: center; background: rgba(0, 0, 0, 0.2); border-radius: 12px; padding: 6px 10px; }
+.comando .nm { font-weight: 800; font-size: 14px; }
+.tecla-btn { padding: 8px 6px; border-radius: 10px; background: #1a1033; border: 2px solid rgba(255, 255, 255, 0.3); font-weight: 900; font-size: 14px; }
+.tecla-btn.vazio { opacity: 0.5; font-weight: 700; }
+.tecla-btn.esperando { border-color: var(--dourado); color: var(--dourado); animation: pulsar 0.8s infinite; font-size: 12px; }
+.hud-topo .btn-redondo { flex-shrink: 0; }
+.esp-topo { font-size: 16px; font-weight: 900; padding-left: 8px; border-left: 2px solid rgba(255, 255, 255, 0.2); opacity: 0.7; white-space: nowrap; }
+.esp-topo.pronto { opacity: 1; color: var(--dourado); }
+.acoes.castelo .super-btn.vazio { filter: grayscale(0.85) brightness(0.7); animation: none; }
+.classe .pw-castelo { display: none; font-size: 13px; margin-top: 6px; flex-direction: column; gap: 2px; }
+.modo-castelo .classe .pw { display: none; }
+.modo-castelo .classe .pw-castelo { display: flex; }
+.classe .pw-castelo b { color: var(--dourado); }
+.ult-barra { position: relative; height: 16px; margin-top: 5px; border-radius: 8px; background: rgba(255, 255, 255, 0.12); overflow: hidden; min-width: 150px; }
+.ult-barra > i { position: absolute; inset: 0 auto 0 0; width: 0; background: linear-gradient(90deg, #b388ff, #ff80ab); transition: width 0.2s; }
+.ult-barra > b { position: absolute; inset: 0; font-size: 11px; line-height: 16px; text-align: center; text-shadow: 0 1px 2px #000; }
+.ult-barra.pronta { box-shadow: 0 0 10px #ff80ab; animation: pulsar 0.9s infinite; }
+.ult-btn { background: radial-gradient(circle at 35% 30%, #e1bee7, #8e24aa) !important; border-color: #f8bbd0 !important; }
+.acoes.castelo { grid-template-columns: repeat(3, auto); }
+.poder .num { font-size: 18px; }
+
+/* ---------- Castelo no computador: barra de habilidades com recarga ---------- */
+.acoes.barra-pc { display: flex; left: 50%; right: auto; transform: translateX(-50%); bottom: 46px; gap: 12px; align-items: flex-end; }
+.acoes.barra-pc .poder { width: 64px; height: 64px; font-size: 28px; }
+.acoes.barra-pc .poder .num { font-size: 17px; }
+.acoes.barra-pc { bottom: 74px; }
+.acoes.barra-pc .poder { overflow: visible; }
+.acoes.barra-pc .poder .cd { border-radius: 50%; overflow: hidden; }
+.acoes.barra-pc .poder .tecla { font-size: 11px; background: rgba(0, 0, 0, 0.7); border-radius: 6px; padding: 1px 6px; opacity: 1; bottom: -20px; white-space: nowrap; }
+.acoes.barra-pc > button:nth-child(5), .acoes.barra-pc > button:nth-child(6) { display: none; }
+.acoes.barra-pc > span { display: none; }
+.vidas-time { font-weight: 900; margin-right: 10px; }
+.vidas-time.ultima { color: var(--vermelho); animation: pulsar 0.7s infinite; }
+
+/* ---------- mapa das fases (modo Castelo) ---------- */
+.tela-mapa { position: absolute; inset: 0; display: flex; flex-direction: column; padding: 12px 16px; gap: 10px; overflow: auto;
+  background: radial-gradient(ellipse at 30% 20%, #3e7a4f 0%, #24502f 45%, #153520 100%); pointer-events: auto; }
+.mapa-topo { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
+.mapa-titulo { font-size: 28px; font-weight: 900; color: var(--dourado); text-shadow: 0 3px 0 #0b2414; }
+.mapa-dica { opacity: 0.85; font-size: 15px; }
+.mapa-corpo { flex: 1; display: flex; gap: 14px; min-height: 0; }
+.mapa-caminho { position: relative; flex: 1; min-height: 260px; border-radius: var(--raio);
+  background: repeating-linear-gradient(45deg, rgba(255,255,255,0.03) 0 12px, transparent 12px 24px), linear-gradient(#5d9c5f, #3f7a46);
+  border: 4px solid #2b5a33; box-shadow: inset 0 0 40px rgba(0,0,0,0.35); }
+.mapa-trilha { position: absolute; inset: 0; width: 100%; height: 100%; }
+.mapa-trilha path { fill: none; vector-effect: non-scaling-stroke; stroke-linecap: round; }
+.mapa-trilha path.borda { stroke: #6d4c2f; stroke-width: 22px; }
+.mapa-trilha path.chao { stroke: #c9b088; stroke-width: 16px; }
+.mapa-trilha path.feita { stroke: #f3e2b3; stroke-width: 6px; stroke-dasharray: 10 10; }
+.mapa-trilha path.secreta { stroke: #d1a6ff; stroke-width: 6px; stroke-dasharray: 2 12; filter: drop-shadow(0 0 4px #b388ff); animation: trilha-secreta 1s linear infinite; }
+.mapa-trilha path.oculto { display: none; }
+@keyframes trilha-secreta { to { stroke-dashoffset: -28; } }
+.mapa-enfeite { position: absolute; transform: translate(-50%, -50%); pointer-events: none; filter: drop-shadow(0 3px 2px rgba(0,0,0,0.3)); }
+.mapa-diorama { position: absolute; width: 0; height: 0; pointer-events: none; }
+.mapa-diorama .cena { position: absolute; transform: translate(-50%, -50%); filter: drop-shadow(0 3px 2px rgba(0,0,0,0.3)); }
+.mapa-diorama .chefe-mapa { position: absolute; display: flex; flex-direction: column; align-items: center; transform: translate(0, -50%);
+  filter: drop-shadow(0 4px 0 rgba(0,0,0,0.35)); animation: flutua 2.4s ease-in-out infinite; }
+.mapa-diorama .chefe-mapa small { font-size: 11px; font-weight: 800; background: rgba(0,0,0,0.55); border-radius: 8px; padding: 1px 6px; white-space: nowrap; }
+.mapa-diorama .monstro-mapa { position: absolute; transform: translate(-50%, 0); filter: drop-shadow(0 3px 0 rgba(0,0,0,0.3)); }
+.mapa-diorama .sombra { filter: brightness(0) opacity(0.55); }
+.mapa-diorama.secreta .cena { filter: drop-shadow(0 0 6px #b388ff); }
+.mapa-no.secreta { background: #f3e5ff; border-color: #7c4dff; box-shadow: 0 0 0 3px rgba(179,136,255,0.6), 0 0 22px #b388ff; animation: brilho-secreto 1.6s ease-in-out infinite; }
+@keyframes brilho-secreto { 50% { box-shadow: 0 0 0 5px rgba(179,136,255,0.8), 0 0 34px #ea80fc; } }
+@keyframes flutua { 50% { translate: 0 -6px; } }
+.d-chefe { display: flex; align-items: center; gap: 10px; }
+.d-bestiario { display: flex; flex-wrap: wrap; gap: 8px; }
+.d-bestiario .bicho { display: flex; flex-direction: column; align-items: center; gap: 2px; width: 74px; text-align: center; }
+.d-bestiario small { font-size: 11px; line-height: 1.1; opacity: 0.9; }
+.mapa-no { position: absolute; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; gap: 2px;
+  background: #fff8e7; color: #3a2400; border-radius: 16px; padding: 6px 10px; border: 4px solid #8d5a00; box-shadow: var(--sombra);
+  font-weight: 800; min-width: 92px; transition: transform 0.1s; }
+.mapa-no .ic { font-size: 34px; line-height: 1; }
+.mapa-no .nm { font-size: 13px; text-align: center; max-width: 120px; }
+.mapa-no .st { font-size: 12px; opacity: 0.85; }
+.mapa-no.feita { border-color: var(--verde); }
+.mapa-no.sel { transform: translate(-50%, -50%) scale(1.12); border-color: var(--dourado); box-shadow: 0 0 0 4px rgba(255, 194, 26, 0.6), var(--sombra); }
+.mapa-no.trancada { filter: grayscale(1); opacity: 0.6; }
+.mapa-lado { width: min(360px, 42%); display: flex; flex-direction: column; gap: 10px; min-height: 0; overflow: auto; }
+.mapa-detalhe, .mapa-loja, .mapa-rodape { display: flex; flex-direction: column; gap: 6px; }
+.mapa-rodape { background: rgba(0,0,0,0.25); border-radius: var(--raio); padding: 12px; }
+.d-nome { font-size: 20px; font-weight: 900; color: var(--dourado); }
+.d-linha { font-weight: 700; }
+.d-sub { font-size: 14px; opacity: 0.85; }
+.mapa-minhas { display: flex; gap: 12px; flex-wrap: wrap; font-size: 18px; font-weight: 800; background: rgba(0,0,0,0.25); border-radius: 12px; padding: 8px 12px; }
+.loja-item { display: flex; align-items: center; gap: 10px; background: rgba(255,255,255,0.08); border-radius: 12px; padding: 6px 8px; }
+.loja-item .ic { font-size: 28px; }
+.loja-item .tx { flex: 1; display: flex; flex-direction: column; }
+.loja-item small { opacity: 0.8; font-size: 12px; }
+.mapa-jog { display: flex; align-items: center; gap: 8px; }
+.mapa-jog b { margin-left: auto; color: var(--dourado); }
+@media (max-width: 700px) {
+  .mapa-corpo { flex-direction: column; }
+  .mapa-lado { width: 100%; }
+  .mapa-caminho { min-height: 240px; }
+  .mapa-no { min-width: 70px; padding: 4px 6px; }
+  .mapa-no .ic { font-size: 26px; }
+  .mapa-no .nm { font-size: 11px; }
+}
+.config:not(.modo-castelo) .so-castelo { display: none; }
+.config .cfg-habs { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
+.cfg-hab { display: flex; align-items: center; gap: 8px; font-weight: 700; background: rgba(255,255,255,0.08); border-radius: 10px; padding: 6px 10px; cursor: pointer; }
+.cfg-hab input { width: 20px; height: 20px; accent-color: var(--verde); }
+.mapa-ctrl { display: flex; flex-wrap: wrap; gap: 6px; }
+.mapa-ctrl .chip { border-radius: 999px; padding: 6px 10px; font-weight: 800; font-size: 14px; background: rgba(255,255,255,0.1); color: var(--texto); border: 2px solid rgba(255,255,255,0.2); }
+.mapa-ctrl .chip.on { background: rgba(57,217,138,0.25); border-color: var(--verde); }
+.sprite-dom { display: inline-block; width: calc(var(--w) * var(--e)); height: calc(var(--h) * var(--e)); background-repeat: no-repeat; image-rendering: pixelated;
+  background-size: calc(512px * var(--e)) calc(512px * var(--e)); background-position: calc(var(--x) * var(--e) * -1) calc(var(--y) * var(--e) * -1);
+  animation: sprite-dom 0.7s steps(var(--n)) infinite; }
+@keyframes sprite-dom { to { background-position: calc((var(--x) + var(--w) * var(--n)) * var(--e) * -1) calc(var(--y) * var(--e) * -1); } }

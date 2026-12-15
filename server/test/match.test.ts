@@ -1,7 +1,7 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { Client, type Room } from 'colyseus.js';
 import { iniciarServidor } from '../src/index';
-import { CLASS_IDS } from '@rpg/shared';
+import { CLASS_IDS, NUM_FASES } from '@rpg/shared';
 
 const PORTA = 25000 + Math.floor(Math.random() * 5000);
 const URL = `ws://localhost:${PORTA}`;
@@ -19,7 +19,7 @@ async function ate(cond: () => boolean, timeoutMs: number, passo = 100) {
 beforeAll(async () => {
   srv = await iniciarServidor({
     porta: PORTA, silencioso: true, seed: 123,
-    tempos: { fase: 3, loja: 2, arenaZonaInicio: 2, arenaZonaDuracao: 4, podio: 2 },
+    tempos: { fase: 3, loja: 2, arenaZonaInicio: 2, arenaZonaDuracao: 4, podio: 2, chefe: 2 },
   });
 });
 afterAll(async () => { await srv.fechar(); });
@@ -55,17 +55,20 @@ describe('partida completa com 12 bots', () => {
     const etapasVistas = new Set<string>();
     const acao = setInterval(() => {
       etapasVistas.add(`${telao.state.etapa}:${telao.state.fase}`);
+      if (telao.state.chefe) etapasVistas.add('chefe');
       for (const b of bots) {
         b.send('mover', { x: Math.random() * 2 - 1, y: Math.random() * 2 - 1 });
-        b.send('poder', { slot: Math.floor(Math.random() * 3) });
+        b.send('poder', Math.random() < 0.5 ? { slot: Math.floor(Math.random() * 3) } : { slot: Math.floor(Math.random() * 3), dx: Math.random() - 0.5, dy: Math.random() - 0.5, dist: Math.random() });
+        b.send('atacar', Math.random() < 0.5 ? { ativo: true } : { ativo: true, dx: Math.random() - 0.5, dy: Math.random() - 0.5 });
         if (Math.random() < 0.2) b.send('pedirPergunta');
       }
     }, 200);
 
-    await ate(() => telao.state.etapa === 'podio', 60_000);
+    await ate(() => telao.state.etapa === 'podio', 150_000); // folga: a suíte roda os testes em paralelo
     clearInterval(acao);
 
-    for (let f = 1; f <= 5; f++) expect(etapasVistas.has(`fase:${f}`)).toBe(true);
+    for (let f = 1; f <= NUM_FASES; f++) expect(etapasVistas.has(`fase:${f}`)).toBe(true);
+    expect(etapasVistas.has('chefe')).toBe(true);
     expect([...etapasVistas].some(e => e.startsWith('loja'))).toBe(true);
     expect([...etapasVistas].some(e => e.startsWith('arena'))).toBe(true);
 
@@ -83,7 +86,7 @@ describe('partida completa com 12 bots', () => {
     await ate(() => telao.state.etapa === 'lobby', 5000);
     for (const b of bots) await b.leave();
     await telao.leave();
-  }, 90_000);
+  }, 180_000);
 
   it('recusa apelido repetido e permite reconectar', async () => {
     const a = await new Client(URL).join('jogo', { nome: 'Ana' });

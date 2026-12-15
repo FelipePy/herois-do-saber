@@ -1,10 +1,11 @@
 import { Room, ServerError, type Client } from '@colyseus/core';
 import {
   MAX_JOGADORES, MSG, TICK_MS,
-  type AdminMsg, type ComprarMsg, type EquiparMsg, type JoinOptions, type MoverMsg, type PerfilMsg, type PoderMsg, type Question, type ResponderMsg, type Tempos,
+  type AdminMsg, type AtacarMsg, type PlatMsg, type ComprarMsg, type EquiparPoderMsg, type EquiparMsg, type JoinOptions, type MoverMsg, type PerfilMsg, type PoderMsg, type Question, type ResponderMsg, type Tempos,
 } from '@rpg/shared';
 import { GameState } from '../schema';
 import { Sim } from '../sim/Sim';
+import { adicionarBot, removerBots } from '../sim/bots';
 
 export interface RoomOptions { banco: Question[]; rapido?: boolean; chave: string; seed?: number; tempos?: Partial<Tempos> }
 
@@ -21,6 +22,9 @@ export class GameRoom extends Room<GameState> {
       enviar: (pid, tipo, msg) => this.clients.getById(pid)?.send(tipo, msg),
     }, { rapido: opts.rapido, seed: opts.seed, tempos: opts.tempos });
     this.setState(this.sim.state);
+    // pelo túnel da Cloudflare (npm run online) a conexão demora mais: 15s (o padrão) às vezes não dá
+    this.setSeatReservationTime(60);
+    this.sim.telaoConectado = () => this.telas.size > 0;
     this.setPatchRate(TICK_MS);
     this.setSimulationInterval(dt => {
       this.sim.tick(Math.min(dt, 100) / 1000);
@@ -35,7 +39,24 @@ export class GameRoom extends Room<GameState> {
     this.onMessage(MSG.mover, (c, m: MoverMsg) => jogador(c) && this.sim.mover(c.sessionId, Number(m?.x) || 0, Number(m?.y) || 0));
     this.onMessage(MSG.poder, (c, m: PoderMsg) => {
       const slot = Number(m?.slot);
-      if (jogador(c) && (slot === 0 || slot === 1 || slot === 2)) this.sim.poder(c.sessionId, slot);
+      if (!jogador(c) || !(slot === 0 || slot === 1 || slot === 2)) return;
+      const temMira = typeof m?.dx === 'number' && typeof m?.dy === 'number';
+      this.sim.poder(c.sessionId, slot, temMira ? { dx: Number(m.dx), dy: Number(m.dy), dist: Number(m.dist ?? 1) } : undefined);
+    });
+    this.onMessage(MSG.atacar, (c, m: AtacarMsg) => jogador(c) && this.sim.atacar(c.sessionId, !!m?.ativo, Number(m?.dx) || 0, Number(m?.dy) || 0));
+    this.onMessage(MSG.equiparPoder, (c, m: EquiparPoderMsg) => {
+      const slot = Number(m?.slot);
+      if (jogador(c) && (slot === 0 || slot === 1 || slot === 2)) this.sim.equiparPoder(c.sessionId, String(m?.poderId), slot);
+    });
+    this.onMessage(MSG.esvaziar, c => jogador(c) && this.sim.esvaziar(c.sessionId));
+    this.onMessage(MSG.autoEquipar, c => jogador(c) && this.sim.autoEquipar(c.sessionId));
+    this.onMessage(MSG.voltarMenu, c => jogador(c) && this.sim.voltarMenu(c.sessionId));
+    this.onMessage(MSG.plat, (c, m: PlatMsg) => jogador(c) && this.sim.castelo?.mensagem(c.sessionId, m));
+    // no modo Castelo qualquer jogador pode começar (dá para jogar sozinho)
+    this.onMessage(MSG.iniciarCastelo, c => {
+      if (!jogador(c) || this.sim.config.modo !== 'castelo') return;
+      const erro = this.sim.iniciarPartida();
+      if (erro) c.send(MSG.aviso, { texto: erro, tipo: 'ruim' });
     });
     this.onMessage(MSG.pocao, c => jogador(c) && this.sim.usarPocao(c.sessionId));
     this.onMessage(MSG.pedirPergunta, c => jogador(c) && this.sim.pedirPergunta(c.sessionId));
@@ -85,7 +106,7 @@ export class GameRoom extends Room<GameState> {
     p.s.conectado = false;
     p.input = { x: 0, y: 0 };
     try {
-      await this.allowReconnection(client, 60);
+      await this.allowReconnection(client, 120);
       p.s.conectado = true;
       this.sim.sincronizarPrivado(client.sessionId);
     } catch {
@@ -107,6 +128,31 @@ export class GameRoom extends Room<GameState> {
       case 'encerrar':
         this.sim.voltarLobby();
         break;
+      case 'menu':
+        if (this.state.etapa === 'podio') this.sim.voltarLobby();
+        break;
+      case 'config':
+        if (m.config) this.sim.configurar(m.config);
+        break;
+      // modo Castelo: o telão escolhe a fase no mapa e pode voltar para o mapa no meio de uma fase
+      case 'fase':
+        this.sim.castelo?.escolherFase(Number(m.fase));
+        break;
+      case 'mapa':
+        this.sim.castelo?.voltarAoMapa();
+        break;
+      case 'castelo':
+        this.sim.castelo?.ajustar(m.habilidades, m.faseMax);
+        break;
+      case 'podio':
+        this.sim.castelo?.encerrarAventura();
+        break;
+      case 'bots': {
+        const qtd = Math.max(0, Math.min(MAX_JOGADORES, Math.floor(Number(m.qtd) || 0)));
+        if (qtd === 0) removerBots(this.sim);
+        else for (let i = 0; i < qtd; i++) if (!adicionarBot(this.sim)) break;
+        break;
+      }
       case 'expulsar': {
         const alvo = m.alvo ? this.clients.getById(m.alvo) : undefined;
         if (alvo) alvo.leave(4001, 'Você foi removido da partida.');

@@ -1,6 +1,6 @@
 import type { Room } from 'colyseus.js';
 import {
-  CLASSES, COR_RARIDADE, ESPECIAIS, NOME_MATERIA, NOME_RARIDADE, PRECO, calcularStats, pontuacaoItem,
+  CLASSES, COR_RARIDADE, ESPECIAIS, NOME_MATERIA, NOME_RARIDADE, PODERES, PRECO, calcularStats, pontuacaoItem,
   type ClassId, type InventarioMsg, type ItemData, type PerguntaMsg, type ResultadoMsg, type Slot,
 } from '@rpg/shared';
 import { h, ui } from './dom';
@@ -35,7 +35,8 @@ export class ModalPergunta {
     this.recompensa = h('div', { class: 'recompensa' });
     this.botoes = q.alternativas.map((a, i) => h('button', { class: 'alt', onclick: () => this.responder(i) }, a));
     const barra = h('i', { style: `animation: encolhe ${q.tempo}s linear forwards` });
-    const origem = { bau: '🎁 Baú dourado! Acerte para ganhar um item ÉPICO', super: '⚡ Acerte para carregar seu Superpoder', pergaminho: '📜 Pergaminho: acerte para ganhar um item RARO' }[q.origem];
+    const origem = { bau: '🎁 Baú dourado! Acerte para ganhar um item ÉPICO', super: '⚡ Acerte para carregar seu Superpoder', pergaminho: '📜 Pergaminho: acerte para ganhar um item RARO',
+      tesouro: '💎 Baú secreto! Acerte para abrir o tesouro do time', altar: '✨ Altar mágico! Acerte para liberar uma habilidade para o time' }[q.origem];
     const modal = h('div', { class: 'modal' },
       q.podeFechar ? h('button', { class: 'fechar', onclick: () => this.fechar(true) }, '✕') : null,
       h('div', { class: 'origem' }, origem),
@@ -78,6 +79,11 @@ export class ModalPergunta {
 }
 
 // ------------------------------------------------------------------ itens
+/** Id do poder equipado no slot do meu herói. */
+const eu0 = (room: Room, slot: 0 | 1 | 2): string => {
+  const p = room.state.players.get(room.sessionId);
+  return p ? [p.pw0, p.pw1, p.pw2][slot] : '';
+};
 const NOME_SLOT: Record<Slot, string> = { arma: 'Arma', armadura: 'Armadura', amuleto: 'Amuleto', botas: 'Botas' };
 const NOME_STAT: Record<string, string> = { vida: '❤️ Vida', forca: '💪 Força', magia: '✨ Magia', velocidade: '👟 Veloc.', recarga: '⏱️ Recarga' };
 
@@ -85,9 +91,10 @@ function textoBonus(item: ItemData) {
   return Object.entries(item.bonus).map(([k, v]) => `${NOME_STAT[k] ?? k} +${k === 'recarga' ? Math.round((v as number) * 100) + '%' : v}`).join(' · ');
 }
 
-function cartaoItem(item: ItemData, classe: ClassId, extras: HTMLElement[] = [], melhor = false) {
+function cartaoItem(item: ItemData, classe: ClassId, extras: HTMLElement[] = [], melhor = false, campeao = false) {
   const cor = COR_RARIDADE[item.raridade];
-  return h('div', { class: 'item', style: `border-color:${cor}` },
+  return h('div', { class: `item${campeao ? ' campeao' : ''}`, style: `border-color:${cor}` },
+    campeao ? h('span', { class: 'trofeu-item', title: 'O melhor item desta parte para o seu herói' }, '🏆 Melhor') : null,
     melhor ? h('span', { class: 'seta', title: 'Melhor que o seu!' }, '⬆') : null,
     h('div', { class: 'linha', style: 'justify-content:flex-start;gap:8px;margin:0' },
       h('span', { class: 'item-ic' }, item.icone),
@@ -101,9 +108,11 @@ function cartaoItem(item: ItemData, classe: ClassId, extras: HTMLElement[] = [],
 }
 
 export class ModalMochila {
-  inv: InventarioMsg = { mochila: [], equip: {} };
+  inv: InventarioMsg = { mochila: [], equip: {}, grimorio: [] };
   private fundo: HTMLElement | null = null;
   private corpo = h('div');
+  private aba: 'itens' | 'poderes' = 'itens';
+  private abas = h('div', { class: 'abas' });
   private onKey = (e: KeyboardEvent) => { if (['Escape', 'i', 'I', 'Tab'].includes(e.key)) { e.preventDefault(); this.fechar(); } };
 
   constructor(private room: Room) {}
@@ -122,6 +131,22 @@ export class ModalMochila {
     return !atual || pontuacaoItem(item, classe) > pontuacaoItem(atual, classe);
   }
 
+  /** Melhor item de cada parte (equipado ou na mochila) para a classe. */
+  private campeoes(classe: ClassId): Set<ItemData> {
+    const melhores = new Map<Slot, ItemData>();
+    for (const it of [...Object.values(this.inv.equip), ...this.inv.mochila]) {
+      if (!it) continue;
+      const m = melhores.get(it.slot);
+      if (!m || pontuacaoItem(it, classe) > pontuacaoItem(m, classe)) melhores.set(it.slot, it);
+    }
+    return new Set(melhores.values());
+  }
+
+  /** Itens que o botão "Esvaziar" vai tirar (mesma regra do servidor). */
+  private inuteis(classe: ClassId) {
+    return this.inv.mochila.filter(it => (it.tag && it.tag !== classe) || !this.ehMelhor(it, classe)).length;
+  }
+
   atualizar(inv: InventarioMsg) {
     this.inv = inv;
     if (this.fundo) this.render();
@@ -132,6 +157,7 @@ export class ModalMochila {
     const modal = h('div', { class: 'modal', style: 'width:min(900px,100%)' },
       h('button', { class: 'fechar', onclick: () => this.fechar() }, '✕'),
       h('h2', { style: 'margin:0 0 10px;text-align:center' }, '🎒 Mochila'),
+      this.abas,
       this.corpo,
     );
     this.fundo = abrirModal(modal, { aoFechar: () => this.fechar() });
@@ -149,10 +175,11 @@ export class ModalMochila {
     const classe = this.classe();
     const s = calcularStats(classe, this.inv.equip);
     const naArena = this.room.state.etapa === 'arena';
+    const campeoes = this.campeoes(classe);
     const slots = (['arma', 'armadura', 'amuleto', 'botas'] as Slot[]).map(slot => {
       const it = this.inv.equip[slot];
       return h('div', { class: 'slot', style: it ? `border-color:${COR_RARIDADE[it.raridade]}` : '' },
-        h('div', { class: 'rot' }, NOME_SLOT[slot]),
+        h('div', { class: 'rot' }, NOME_SLOT[slot], it && campeoes.has(it) ? h('span', { title: 'Já é o melhor que você tem' }, ' 🏆') : null),
         it ? [h('div', { class: 'item-ic' }, it.icone), h('div', { class: 'item-nome', style: `color:${COR_RARIDADE[it.raridade]}` }, it.nome), h('div', { style: 'font-size:11px;opacity:.85' }, textoBonus(it))]
           : h('div', { style: 'opacity:.4;font-size:30px' }, '—'),
       );
@@ -162,7 +189,25 @@ export class ModalMochila {
       .map(it => cartaoItem(it, classe, [
         h('button', { class: 'botao verde peq', disabled: naArena, onclick: () => this.room.send('equipar', { itemId: it.id }) }, 'Equipar'),
         h('button', { class: 'botao vermelho peq', onclick: () => this.room.send('descartar', { itemId: it.id }) }, '🗑️'),
-      ], this.ehMelhor(it, classe)));
+      ], this.ehMelhor(it, classe), campeoes.has(it)));
+    const nInuteis = this.inuteis(classe);
+    const melhoresFora = this.melhores();
+    const botoes = h('div', { class: 'linha', style: 'margin:0 0 8px' },
+      h('button', { class: 'botao verde peq', disabled: naArena || !melhoresFora, title: 'Equipa o melhor item de cada parte',
+        onclick: () => this.room.send('autoEquipar') }, `✨ Equipar melhores${melhoresFora ? ` (${melhoresFora})` : ''}`),
+      h('button', { class: 'botao vermelho peq', disabled: !nInuteis, title: 'Tira itens piores que os equipados e itens de outras classes',
+        onclick: () => confirm(`Remover ${nInuteis} ${nInuteis === 1 ? 'item' : 'itens'} que não servem para o seu herói?`) && this.room.send('esvaziar') },
+        `🧹 Esvaziar mochila${nInuteis ? ` (${nInuteis})` : ''}`),
+    );
+    const novos = this.inv.grimorio.filter(id => ![eu0(this.room, 0), eu0(this.room, 1), eu0(this.room, 2)].includes(id)).length;
+    const aba = (id: 'itens' | 'poderes', rotulo: string, selo = 0) => h('button', {
+      class: `aba${this.aba === id ? ' sel' : ''}`, onclick: () => { this.aba = id; this.render(); },
+    }, rotulo, selo ? h('span', { class: 'selo-aba' }, String(selo)) : null);
+    this.abas.replaceChildren(aba('itens', '🎒 Itens', this.melhores()), aba('poderes', '⚡ Habilidades', novos));
+    if (this.aba === 'poderes') {
+      this.corpo.replaceChildren(this.poderes(naArena));
+      return;
+    }
     this.corpo.replaceChildren(
       h('div', { class: 'stats' },
         h('span', {}, `❤️ ${s.vida}`), h('span', {}, `💪 ${Math.round(s.forca)}`), h('span', {}, `✨ ${Math.round(s.magia)}`),
@@ -170,7 +215,44 @@ export class ModalMochila {
       h('div', { class: 'slots' }, ...slots),
       naArena ? h('div', { class: 'dica' }, 'Na arena não dá para trocar de equipamento.') : '',
       h('div', { class: 'secao', style: 'margin-top:4px' }, `Itens guardados (${this.inv.mochila.length}/12)`),
+      botoes,
       itens.length ? h('div', { class: 'itens' }, ...itens) : h('div', { class: 'dica' }, 'Derrote monstros e abra baús 🎁 para achar itens!'),
+    );
+  }
+
+  /** Poderes equipados nos 3 botões + poderes aprendidos (Tomos de Poder). */
+  private poderes(naArena: boolean) {
+    const eu = this.room.state.players.get(this.room.sessionId);
+    if (!eu) return '';
+    const equipados = [eu.pw0, eu.pw1, eu.pw2] as string[];
+    const slots = equipados.map((id, i) => {
+      const d = PODERES[id];
+      return h('div', { class: `slot poder-slot${i === 2 ? ' eh-super' : ''}` },
+        h('div', { class: 'rot' }, i === 2 ? 'Botão 3 · Super' : `Botão ${i + 1}`),
+        h('div', { class: 'item-ic' }, d?.icone ?? '—'), h('div', { class: 'item-nome' }, d?.nome ?? ''));
+    });
+    const cartoes = this.inv.grimorio.map(id => {
+      const d = PODERES[id];
+      if (!d) return null;
+      const onde = equipados.indexOf(id);
+      const botao = (slot: 0 | 1 | 2) => h('button', {
+        class: 'botao peq', disabled: naArena || onde === slot,
+        onclick: () => this.room.send('equiparPoder', { poderId: id, slot }),
+      }, onde === slot ? `No ${slot + 1} ✓` : `Pôr no ${slot + 1}`);
+      return h('div', { class: `item poder-card${d.super ? ' eh-super' : ''}${onde >= 0 ? ' equipado' : ''}` },
+        h('div', { class: 'linha', style: 'justify-content:flex-start;gap:8px;margin:0' },
+          h('span', { class: 'item-ic' }, d.icone),
+          h('div', {}, h('div', { class: 'item-nome' }, d.nome), h('div', { style: 'font-size:12px;opacity:.75' },
+            d.super ? '⚡ Superpoder' : `Recarga ${d.recarga}s`, d.classe ? '' : ' · 📖 encontrado'))),
+        h('div', { class: 'bonus' }, d.descricao),
+        h('div', { class: 'linha' }, ...(d.super ? [botao(2)] : [botao(0), botao(1)])),
+      );
+    });
+    return h('div', {},
+      h('div', { class: 'secao', style: 'margin-top:4px' }, '⚡ Poderes'),
+      h('div', { class: 'slots poderes-slots' }, ...slots),
+      h('div', { class: 'itens' }, ...cartoes),
+      h('div', { class: 'dica' }, 'Ache 📖 Tomos de Poder nas fases para aprender poderes novos e montar sua build!'),
     );
   }
 }
