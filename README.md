@@ -246,3 +246,7 @@ Estrutura:
 - `client/public/sprites/` — sprites "16x16 DungeonTileset II" de 0x72 (CC0, veja `CREDITOS.txt`).
 
 A arte usa emojis do sistema e formas desenhadas no código, então a aparência dos personagens varia um pouco entre Android, iOS e Windows.
+
+## Licença
+
+O código está sob a [licença MIT](LICENSE). Os sprites em `client/public/sprites/` são do pacote "16x16 DungeonTileset II", de 0x72, em domínio público (CC0 1.0). Os créditos estão em [`client/public/sprites/CREDITOS.txt`](client/public/sprites/CREDITOS.txt).
